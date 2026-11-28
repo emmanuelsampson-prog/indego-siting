@@ -35,7 +35,7 @@ To run the dashboard locally: `panel serve dashboard/app.py --show`.
 
 - [Submission report (PDF)](reports/Indego_Submission_Report.pdf)
 - [Full report (PDF)](reports/Indego_Full_Report.pdf)
-- [Presentation slides (PDF)](reports/Indego_Slides_15.pdf)
+- [Presentation slides (PDF)](reports/Indego_Slides_16.pdf)
 
 ## Data sources
 
