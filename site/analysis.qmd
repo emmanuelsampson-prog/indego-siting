@@ -109,7 +109,7 @@ folium.GeoJson(cells[["band", "dist_label", "boardings", "geometry"]], style_fun
         "fillColor": dict(zip(names, cols)).get(f["properties"]["band"], "#cccccc"), "color": "none", "fillOpacity": 0.75},
     tooltip=folium.GeoJsonTooltip(["band", "dist_label", "boardings"], aliases=["Access", "Network distance", "Weekday boardings within 800 m"], localize=True)).add_to(fg)
 fg.add_to(m)
-bmap = cm.LinearColormap(["#ffffcc", "#41b6c4", "#081d58"], vmin=2, vmax=5, caption="Weekday SEPTA boardings within an 800 m walk (log10: 2 = 100, 5 = 100,000)")
+bmap = cm.LinearColormap(["#ffffcc", "#41b6c4", "#081d58"], vmin=2, vmax=5, caption="SEPTA boardings within 800 m (100 to 100,000, log scale)")
 fg2 = folium.FeatureGroup(name="SEPTA boardings within 800 m", overlay=False, show=False)
 folium.GeoJson(cells[["band", "dist_label", "boardings", "geometry"]], style_function=lambda f: {
         "fillColor": bmap(min(max(np.log10(max(f["properties"]["boardings"], 1)), 2), 5)), "color": "none", "fillOpacity": 0.75},
