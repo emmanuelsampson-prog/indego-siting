@@ -6,6 +6,58 @@ date: "4 December 2026"
 toc: false
 ---
 
+```{python}
+#| label: setup
+#| include: false
+import json, numpy as np, pandas as pd, geopandas as gpd
+import folium, branca.colormap as cm
+import plotly.graph_objects as go, plotly.express as px
+from plotly.subplots import make_subplots
+from IPython.display import HTML, display
+
+P = "../data/processed/"
+TILES = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+TYPE_COLOURS = {"Residential": "#6a3d9a", "Mixed use": "#1b9e77", "Workplace & transit hub": "#1f2a44",
+                "Leisure & trails": "#e6550d", "Event venue": "#d4a017", "Not clustered (few trips)": "#9e9e9e"}
+
+def show_fig(fig):
+    display(HTML(fig.to_html(full_html=False, include_plotlyjs="cdn", config={"displaylogo": False, "responsive": True})))
+
+def base_map():
+    m = folium.Map(location=[40.0, -75.13], zoom_start=11, tiles=None, control_scale=True)
+    folium.TileLayer(TILES, attr="Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors",
+                     name="Base map", control=False, max_zoom=16).add_to(m)
+    return m
+
+def station_map():
+    tracts = gpd.read_file(P + "philly_tracts_acs.geojson")
+    st = gpd.read_file(P + "stations.gpkg").merge(pd.read_csv(P + "station_clusters.csv")[["kiosk", "cluster_label"]], on="kiosk", how="left")
+    st["cluster_label"] = st["cluster_label"].fillna("Not clustered (few trips)")
+    m = base_map()
+    layers = [("median_hh_income", "Median household income", ["#f7f7f7", "#bdbdbd", "#525252"], "${:,.0f}"),
+              ("pct_no_vehicle", "Households without a car", ["#f7fbff", "#6baed6", "#08306b"], "{:.0%}")]
+    for i, (col, name, cols, fmt) in enumerate(layers):
+        v = tracts[col].astype(float)
+        cmap = cm.LinearColormap(cols, vmin=v.quantile(0.02), vmax=v.quantile(0.98), caption=name)
+        t = tracts[["NAME", col, "geometry"]].copy()
+        t["label"] = [("not reported" if pd.isna(x) else fmt.format(x)) for x in t[col]]
+        fg = folium.FeatureGroup(name=name, overlay=False, show=(i == 0))
+        folium.GeoJson(t, style_function=lambda f, c=col, cmap=cmap: {
+                "fillColor": "#eeeeee" if f["properties"][c] is None else cmap(min(max(f["properties"][c], cmap.vmin), cmap.vmax)),
+                "color": "white", "weight": 0.4, "fillOpacity": 0.75},
+            tooltip=folium.GeoJsonTooltip(["NAME", "label"], aliases=["Tract", name])).add_to(fg)
+        fg.add_to(m)
+    fs = folium.FeatureGroup(name="Indego stations", overlay=True)
+    for r in st.sort_values("avg_daily_starts", ascending=False).itertuples():
+        folium.CircleMarker([r.lat, r.lon], radius=2 + 1.6 * np.sqrt(r.avg_daily_starts),
+            color="white", weight=0.6, fill=True, fill_color=TYPE_COLOURS[r.cluster_label], fill_opacity=0.85,
+            tooltip=f"<b>{r.station_name}</b><br>{r.avg_daily_starts:.1f} trips a day<br>{r.cluster_label}<br>{r.neighborhood}").add_to(fs)
+    fs.add_to(m)
+    folium.LayerControl(collapsed=False).add_to(m)
+    m.fit_bounds([[39.88, -75.26], [40.08, -75.05]])
+    return m
+```
+
 ::: {.kpis}
 ::: {.kpi}
 [40.6%]{.v}
@@ -37,7 +89,12 @@ This project asks where new Indego stations would be used most, and whether thos
 - **Q2. Do stations fall into types?** Yes, five: residential, mixed-use, workplace and transit-hub, leisure and trail, and event-venue stations, each with its own daily rhythm, although many stations sit between types. [Read more →](analysis.qmd#types)
 - **Q3. Where should Indego grow, and who would benefit?** Ranked on demand alone, the best unserved sites lie in affluent neighbourhoods beside the core. Weighting need at 40% replaces 16 of the 20 sites, lowers the median household income at the chosen sites from $96,800 to $37,100 and raises the share of households without a car from 17% to 40%, at a cost of about a third of the predicted trips. [Read more →](results.qmd#where-to-grow)
 
-![Indego stations sized by average daily trips, over median household income.](figures/station_map_static.png){#fig-home width=70%}
+```{python}
+#| label: fig-home
+#| fig-cap: "Indego stations, sized by average daily trips and coloured by usage type. Hover over a station for details."
+#| echo: false
+station_map()
+```
 
 ## How the site is organised
 

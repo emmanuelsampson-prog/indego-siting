@@ -3,6 +3,58 @@ title: "Data collection and cleaning"
 subtitle: "Six public sources, all collected in code"
 ---
 
+```{python}
+#| label: setup
+#| include: false
+import json, numpy as np, pandas as pd, geopandas as gpd
+import folium, branca.colormap as cm
+import plotly.graph_objects as go, plotly.express as px
+from plotly.subplots import make_subplots
+from IPython.display import HTML, display
+
+P = "../data/processed/"
+TILES = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+TYPE_COLOURS = {"Residential": "#6a3d9a", "Mixed use": "#1b9e77", "Workplace & transit hub": "#1f2a44",
+                "Leisure & trails": "#e6550d", "Event venue": "#d4a017", "Not clustered (few trips)": "#9e9e9e"}
+
+def show_fig(fig):
+    display(HTML(fig.to_html(full_html=False, include_plotlyjs="cdn", config={"displaylogo": False, "responsive": True})))
+
+def base_map():
+    m = folium.Map(location=[40.0, -75.13], zoom_start=11, tiles=None, control_scale=True)
+    folium.TileLayer(TILES, attr="Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors",
+                     name="Base map", control=False, max_zoom=16).add_to(m)
+    return m
+
+def station_map():
+    tracts = gpd.read_file(P + "philly_tracts_acs.geojson")
+    st = gpd.read_file(P + "stations.gpkg").merge(pd.read_csv(P + "station_clusters.csv")[["kiosk", "cluster_label"]], on="kiosk", how="left")
+    st["cluster_label"] = st["cluster_label"].fillna("Not clustered (few trips)")
+    m = base_map()
+    layers = [("median_hh_income", "Median household income", ["#f7f7f7", "#bdbdbd", "#525252"], "${:,.0f}"),
+              ("pct_no_vehicle", "Households without a car", ["#f7fbff", "#6baed6", "#08306b"], "{:.0%}")]
+    for i, (col, name, cols, fmt) in enumerate(layers):
+        v = tracts[col].astype(float)
+        cmap = cm.LinearColormap(cols, vmin=v.quantile(0.02), vmax=v.quantile(0.98), caption=name)
+        t = tracts[["NAME", col, "geometry"]].copy()
+        t["label"] = [("not reported" if pd.isna(x) else fmt.format(x)) for x in t[col]]
+        fg = folium.FeatureGroup(name=name, overlay=False, show=(i == 0))
+        folium.GeoJson(t, style_function=lambda f, c=col, cmap=cmap: {
+                "fillColor": "#eeeeee" if f["properties"][c] is None else cmap(min(max(f["properties"][c], cmap.vmin), cmap.vmax)),
+                "color": "white", "weight": 0.4, "fillOpacity": 0.75},
+            tooltip=folium.GeoJsonTooltip(["NAME", "label"], aliases=["Tract", name])).add_to(fg)
+        fg.add_to(m)
+    fs = folium.FeatureGroup(name="Indego stations", overlay=True)
+    for r in st.sort_values("avg_daily_starts", ascending=False).itertuples():
+        folium.CircleMarker([r.lat, r.lon], radius=2 + 1.6 * np.sqrt(r.avg_daily_starts),
+            color="white", weight=0.6, fill=True, fill_color=TYPE_COLOURS[r.cluster_label], fill_opacity=0.85,
+            tooltip=f"<b>{r.station_name}</b><br>{r.avg_daily_starts:.1f} trips a day<br>{r.cluster_label}<br>{r.neighborhood}").add_to(fs)
+    fs.add_to(m)
+    folium.LayerControl(collapsed=False).add_to(m)
+    m.fit_bounds([[39.88, -75.26], [40.08, -75.05]])
+    return m
+```
+
 All data is public, and every dataset is collected in code in `notebooks/01_data_collection.ipynb`. Each step saves its download under `data/raw/` and reuses it on later runs.
 
 | Source | What it provides | How it was collected |
@@ -44,8 +96,33 @@ Of 2,888,040 trips, I removed 30 with missing times, stations or coordinates, 10
 
 Members made 88.7% of trips and electric bikes 67.8%. The median station recorded 10.4 trips a day over the two years, with clear summer peaks and a winter trough of about a third of the summer volume.
 
-![When trips start: weekday commuting peaks at 8 a.m. and 5 p.m.; weekend trips build through the afternoon.](figures/trips_by_hour.png){#fig-hour}
+```{python}
+#| label: fig-hour
+#| fig-cap: "When trips start: weekday commuting peaks at 8 a.m. and 5 p.m.; weekend trips build through the afternoon. Hover for each hour's share."
+h = pd.read_csv(P + "trips_by_hour.csv")
+fig = go.Figure()
+for col, name, c in [("weekday_share", "Weekday", "#1f2a44"), ("weekend_share", "Weekend", "#e6550d")]:
+    fig.add_scatter(x=h.hour, y=h[col] * 100, name=name, mode="lines+markers", line=dict(color=c, width=3), marker=dict(size=6),
+                    hovertemplate="%{x}:00 · %{y:.1f}% of " + name.lower() + " trips<extra></extra>")
+fig.update_layout(template="simple_white", height=360, hovermode="x unified", margin=dict(l=10, r=10, t=10, b=10),
+                  xaxis=dict(title="Hour of day", dtick=3), yaxis_title="Share of trips (%)", legend=dict(orientation="h", y=-0.2))
+show_fig(fig)
+```
 
-![Indego trips per month, October 2024 to September 2026.](figures/trips_monthly.png){#fig-monthly}
+```{python}
+#| label: fig-monthly
+#| fig-cap: "Indego trips per month, October 2024 to September 2026. June 2026, when the World Cup came to Philadelphia, was the busiest month."
+mo = pd.read_csv(P + "trips_monthly.csv", parse_dates=["start_time"])
+fig = go.Figure(go.Bar(x=mo.start_time, y=mo.trips, marker_color=["#e6550d" if d.month in (6, 7, 8) else "#1f2a44" for d in mo.start_time],
+                       hovertemplate="%{x|%B %Y}: %{y:,} trips<extra></extra>"))
+fig.update_layout(template="simple_white", height=340, margin=dict(l=10, r=10, t=10, b=10), yaxis_title="Trips", xaxis_title=None)
+show_fig(fig)
+```
 
-![Stations sized by average daily trips, over median household income.](figures/station_map_static.png){#fig-stations}
+Hover over a station for its name, daily trips and type; switch the background between income and car ownership.
+
+```{python}
+#| label: fig-stations
+#| fig-cap: "Indego stations, sized by average daily trips and coloured by usage type, over tract median household income or the share of households without a car."
+station_map()
+```

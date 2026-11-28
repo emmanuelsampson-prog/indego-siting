@@ -6,6 +6,11 @@ project:
     - dashboard-app/
     - reports/
 
+execute:
+  echo: true
+  warning: false
+  freeze: auto
+
 website:
   title: "Where Should Indego Grow?"
   site-url: "https://emmanuelsampson-prog.github.io/indego-siting/"
@@ -63,6 +68,8 @@ format:
     toc-title: "On this page"
     toc-depth: 2
     fig-align: center
+    code-fold: true
+    code-summary: "Show code"
     code-copy: true
     code-overflow: wrap
     include-in-header:
