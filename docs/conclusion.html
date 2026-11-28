@@ -248,6 +248,14 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
+<td><strong>Correlated predictors (multicollinearity).</strong> Several predictors move together (r up to 0.77; highest variance inflation factor 7.0).</td>
+<td>Predictions are unaffected, but importance is shared among correlated predictors, so the importance ranking is indicative.</td>
+</tr>
+<tr class="even">
+<td><strong>Overfitting.</strong> Fifteen predictors for 304 stations; training R² 0.92 against 0.70 on held-out blocks.</td>
+<td>Only held-out accuracy is reported, the trees are restrained, and the unseen 2026 stations confirm the ranking.</td>
+</tr>
+<tr class="odd">
 <td><strong>Ridership reflects where stations already are.</strong> The model learns from a network concentrated in the core.</td>
 <td>Predictions for outer neighbourhoods are extrapolations; the 2026 stations suggest they are, if anything, optimistic for the first months.</td>
 </tr>

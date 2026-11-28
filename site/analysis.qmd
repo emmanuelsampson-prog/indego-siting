@@ -66,6 +66,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.inspection import partial_dependence
+from sklearn.metrics import r2_score
 LABELS = {"pop_density": "Population density", "median_hh_income": "Median household income",
           "pct_no_vehicle": "Households without a car", "pct_commute_bike": "Commute by bike",
           "pct_commute_transit": "Commute by transit", "pct_poverty": "Below poverty",
@@ -281,6 +282,39 @@ show_fig(fig)
 ```
 
 **Distance to City Hall** dominates: shuffling it costs 0.60 of R², and predicted trips fall steeply between 3 and 4 km from the centre. The **number of stations within a ten-minute walk** comes second (0.10): ridership rises until about eight neighbouring stations and then levels off, which is the network effect of a dense system. The **poverty rate** comes third (0.04), with a modest decline in tracts above about 20% poverty. Transit boardings, bike lanes and street connectivity each add little once location is known.
+
+### Checks for multicollinearity and overfitting {#checks}
+
+Fifteen predictors for 304 stations raise two fair questions. The first is **multicollinearity**: several predictors move together, because central places are dense, well served by transit and bike lanes, and surrounded by other stations. The matrix below shows the correlations between all fifteen; hover over a cell for its value.
+
+```{python}
+#| label: fig-corr
+#| fig-cap: "Correlations between the fifteen predictors at the 304 training stations. The strongest pairs are distance to City Hall and nearby stations, and income and poverty (both |r| = 0.77)."
+from sklearn.linear_model import LinearRegression
+Xf = X.fillna(X.median())
+corr = Xf.corr()
+names = [LABELS[f] for f in FEATURES]
+fig = go.Figure(go.Heatmap(z=corr.values, x=names, y=names, zmin=-1, zmax=1, colorscale="RdBu", reversescale=True,
+                           colorbar=dict(title="r"), hovertemplate="%{y}<br>%{x}<br>r = %{z:.2f}<extra></extra>"))
+fig.update_layout(template="simple_white", height=620, margin=dict(l=10, r=10, t=10, b=10), xaxis=dict(tickangle=-45), yaxis=dict(autorange="reversed"))
+show_fig(fig)
+vif = pd.Series({f: 1 / (1 - LinearRegression().fit(Xf.drop(columns=f), Xf[f]).score(Xf.drop(columns=f), Xf[f])) for f in FEATURES})
+in_sample = r2_score(y, final.predict(X))
+```
+
+The highest variance inflation factor is `{python} f"{vif.max():.1f}"` (stations within an 800 m walk), below the conventional warning level of 10. Correlation of this size does not harm a random forest's predictions, but it does affect how importance is shared: when two predictors carry the same information, shuffling one costs little because the other can stand in. @fig-importance should therefore be read as indicative, and a short bar can mean overlap rather than irrelevance. Distance to City Hall in particular absorbs much of what transit, bike lanes and car ownership would otherwise explain.
+
+The second question is **overfitting**. On its own training data the forest reaches an R² of `{python} f"{in_sample:.2f}"`, well above the 0.70 it scores on held-out 2 km blocks, so it does fit some noise. That is why every accuracy figure on this site is the held-out one, why the trees are restrained (at least three stations per leaf and half the predictors considered at each split), and why the 26 stations opened in 2026, which the model never saw, matter as a final check.
+
+| Check | Result | What it means |
+|---|---|---|
+| Strongest correlation between predictors | 0.77 (two pairs) | Predictors overlap; importance is shared between them |
+| Highest variance inflation factor | `{python} f"{vif.max():.1f}"` | Moderate; below the usual threshold of 10 |
+| R² on training data | `{python} f"{in_sample:.2f}"` | The forest fits its own data closely |
+| R² on held-out 2 km blocks | 0.70 | The honest measure of accuracy, and the one reported |
+| Rank correlation with unseen 2026 stations | 0.91 | The ranking holds up on new data |
+
+: Checks for multicollinearity and overfitting {.striped}
 
 ### Test on stations the model never saw
 

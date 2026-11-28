@@ -15,6 +15,8 @@ The list is a screening tool, not a final plan. The dashboard makes the value ju
 
 | Limitation | Effect on the results |
 |---|---|
+| **Correlated predictors (multicollinearity).** Several predictors move together (r up to 0.77; highest variance inflation factor 7.0). | Predictions are unaffected, but importance is shared among correlated predictors, so the importance ranking is indicative. |
+| **Overfitting.** Fifteen predictors for 304 stations; training R² 0.92 against 0.70 on held-out blocks. | Only held-out accuracy is reported, the trees are restrained, and the unseen 2026 stations confirm the ranking. |
 | **Ridership reflects where stations already are.** The model learns from a network concentrated in the core. | Predictions for outer neighbourhoods are extrapolations; the 2026 stations suggest they are, if anything, optimistic for the first months. |
 | **One station at a time.** The model predicts each station on its own. | It cannot capture the network effect of adding several stations together. |
 | **Distance to City Hall is a proxy.** It stands in for jobs, destinations and tourism that the model does not measure directly. | The model says *where* demand is but not fully *why*. |
