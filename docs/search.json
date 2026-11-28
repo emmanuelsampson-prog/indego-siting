@@ -1,0 +1,336 @@
+[
+  {
+    "objectID": "dashboard.html",
+    "href": "dashboard.html",
+    "title": "Dashboard",
+    "section": "",
+    "text": "Adjust how much equity counts, how many stations to add and how far apart they must be, and see how the recommended sites change.\n\n\n\n\n\n\n\nFigure 1: Panel dashboard, running in the browser: recommended sites update as the weights change.\n\n\n\nIf the dashboard does not load above, open it directly: launch the dashboard.\nThe dashboard is written with Panel (dashboard/app.py) and converted to run in the browser with Pyodide, so it needs no server. It may take a few seconds to load the first time.\n\n\n\n Back to top",
+    "crumbs": [
+      "Results",
+      "Dashboard"
+    ]
+  },
+  {
+    "objectID": "introduction.html",
+    "href": "introduction.html",
+    "title": "Introduction",
+    "section": "",
+    "text": "Bike share works best as a network. A station is useful only if there is another station near where the rider is going, so the first stations in any city cluster in the densest districts and the system grows outward from there. Indego, launched by the City of Philadelphia in 2015, followed that pattern. It now runs about 325 stations with roughly 5,500 docks, yet the network still thins out a few kilometres from City Hall. The whole of the Northeast, the Northwest from Mount Airy to Chestnut Hill and the Southwest around Eastwick and the airport lie outside it, and I estimate that only four in ten Philadelphians live within a 600 m street walk of a station.\nWhere the next stations should go is therefore both a technical question and a question of fairness. A planner who simply follows predicted demand will keep adding stations to the places that already ride most, which in Philadelphia are mostly higher-income neighbourhoods close to the centre. A planner who follows need alone may place stations where they are rarely used.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "introduction.html#the-problem",
+    "href": "introduction.html#the-problem",
+    "title": "Introduction",
+    "section": "",
+    "text": "Bike share works best as a network. A station is useful only if there is another station near where the rider is going, so the first stations in any city cluster in the densest districts and the system grows outward from there. Indego, launched by the City of Philadelphia in 2015, followed that pattern. It now runs about 325 stations with roughly 5,500 docks, yet the network still thins out a few kilometres from City Hall. The whole of the Northeast, the Northwest from Mount Airy to Chestnut Hill and the Southwest around Eastwick and the airport lie outside it, and I estimate that only four in ten Philadelphians live within a 600 m street walk of a station.\nWhere the next stations should go is therefore both a technical question and a question of fairness. A planner who simply follows predicted demand will keep adding stations to the places that already ride most, which in Philadelphia are mostly higher-income neighbourhoods close to the centre. A planner who follows need alone may place stations where they are rarely used.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "introduction.html#aim-goals-and-research-questions",
+    "href": "introduction.html#aim-goals-and-research-questions",
+    "title": "Introduction",
+    "section": "Aim, goals and research questions",
+    "text": "Aim, goals and research questions\nAim. To make the trade-off between predicted demand and need explicit and measurable, so that Indego’s expansion can be planned with both in view.\nGoals. I set out to:\n\ncollect every dataset in code, from scraping and public APIs, so that the analysis can be rerun and updated;\nmeasure each station’s and each part of the city’s access along the street network rather than in straight lines;\ngroup stations into types of use, and model ridership in a way that is tested on parts of the city the model has not seen;\nrank unserved parts of the city by predicted demand and by need, and show what an equity weight changes; and\npublish the results as interactive maps, linked charts and a dashboard that let others set the trade-off themselves.\n\n\nQ1. Which characteristics of a station’s surroundings explain its ridership?\nQ2. Do stations fall into distinct types of use, such as commuter, leisure and residential stations?\nQ3. Which unserved parts of the city would generate the most trips, and are those places also low-income or low in car ownership?",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "introduction.html#approach-at-a-glance",
+    "href": "introduction.html#approach-at-a-glance",
+    "title": "Introduction",
+    "section": "Approach at a glance",
+    "text": "Approach at a glance\n\nThe analysis in five steps\n\n\n\n\n\n\n\nStep\nWhat I did\nTools\n\n\n\n\nCollect\nIndego trip files (eight quarters, 2.89 million trips), GBFS, Census ACS, SEPTA ridership and City bike lanes, all in code\nrequests, BeautifulSoup, ArcGIS REST\n\n\nNetwork\nMeasured walking and riding access along the street network for 339 stations and 2,308 grid cells\nOSMnx, NetworkX\n\n\nCluster\nGrouped 326 stations by hourly and weekday usage\nscikit-learn (k-means)\n\n\nModel\nPredicted daily trips with spatial cross-validation\nscikit-learn (random forest)\n\n\nShare\nInteractive maps, linked charts and a dashboard\nFolium, Altair, Panel\n\n\n\nThe analysis runs in six notebooks, listed on the last page.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Where Should Indego Grow?",
+    "section": "",
+    "text": "40.6%\nPhiladelphians within a 600 m street walk of a station\n\n\nR² 0.70\nRandom forest on held-out 2 km blocks, against 0.62 for a ridge baseline\n\n\n0.91\nRank correlation with 26 stations opened in 2026, never seen by the model\n\n\n4 of 20\nPriority sites that survive when need is given 40% of the weight\nThis project asks where new Indego stations would be used most, and whether those places would also serve the households with the fewest transport options. It draws on 2.88 million trips from October 2024 to September 2026, SEPTA ridership for every bus, trolley, subway and Regional Rail stop, the City’s bike network, the 2024 American Community Survey and the OpenStreetMap street network, all collected in code.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#short-answers",
+    "href": "index.html#short-answers",
+    "title": "Where Should Indego Grow?",
+    "section": "Short answers",
+    "text": "Short answers\n\nQ1. What makes a station busy? Above all, where it is. A random forest tested on held-out parts of the city explains 70% of the variation in log daily trips at 304 established stations (mean absolute error 5.2 trips a day). Distance to City Hall carries most of the weight, followed by the number of stations within a ten-minute walk. Read more →\nQ2. Do stations fall into types? Yes, five: residential, mixed-use, workplace and transit-hub, leisure and trail, and event-venue stations, each with its own daily rhythm, although many stations sit between types. Read more →\nQ3. Where should Indego grow, and who would benefit? Ranked on demand alone, the best unserved sites lie in affluent neighbourhoods beside the core. Weighting need at 40% replaces 16 of the 20 sites, lowers the median household income at the chosen sites from $96,800 to $37,100 and raises the share of households without a car from 17% to 40%, at a cost of about a third of the predicted trips. Read more →\n\n\n\n\n\n\n\nFigure 1: Indego stations sized by average daily trips, over median household income.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#how-the-site-is-organised",
+    "href": "index.html#how-the-site-is-organised",
+    "title": "Where Should Indego Grow?",
+    "section": "How the site is organised",
+    "text": "How the site is organised\n\n\n\nPage\nWhat it covers\n\n\n\n\nIntroduction\nThe problem, the aim, the goals and the three research questions\n\n\nData collection and cleaning\nEvery source, how it was collected through scraping and APIs, and how the trips were cleaned\n\n\nNetwork, clustering and model\nStreet-network access, the station types and the ridership model with spatial cross-validation\n\n\nMaps and priority sites\nInteractive maps of stations and of where to grow, and the equity trade-off\n\n\nDashboard\nA Panel dashboard for setting the equity weight and spacing yourself\n\n\nConclusions and recommendations\nConclusions, limitations and recommendations\n\n\nCode, reports and references\nNotebooks, data, the written reports and the slides",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "results.html",
+    "href": "results.html",
+    "title": "Maps and priority sites",
+    "section": "",
+    "text": "Toggle the station types and the income and car-ownership layers. Circles are sized by average daily trips.\n\n\n\n\n\n\n\nFigure 1: Indego stations by usage type, sized by average daily trips, with income and car-ownership layers.",
+    "crumbs": [
+      "Results",
+      "Maps and priority sites"
+    ]
+  },
+  {
+    "objectID": "results.html#stations-by-usage-type",
+    "href": "results.html#stations-by-usage-type",
+    "title": "Maps and priority sites",
+    "section": "",
+    "text": "Toggle the station types and the income and car-ownership layers. Circles are sized by average daily trips.\n\n\n\n\n\n\n\nFigure 1: Indego stations by usage type, sized by average daily trips, with income and car-ownership layers.",
+    "crumbs": [
+      "Results",
+      "Maps and priority sites"
+    ]
+  },
+  {
+    "objectID": "results.html#linked-explorer",
+    "href": "results.html#linked-explorer",
+    "title": "Maps and priority sites",
+    "section": "Linked explorer",
+    "text": "Linked explorer\nDrag across the scatter plot to select stations; the map and the hourly profile update. Click a station type in the legend to highlight it.\n\n\n\n\n\n\n\nFigure 2: Linked explorer: a selection in the scatter plot filters the map and the hourly profile.",
+    "crumbs": [
+      "Results",
+      "Maps and priority sites"
+    ]
+  },
+  {
+    "objectID": "results.html#who-is-within-reach-today",
+    "href": "results.html#who-is-within-reach-today",
+    "title": "Maps and priority sites",
+    "section": "Who is within reach today",
+    "text": "Who is within reach today\nI estimated each grid cell’s population from its tract’s density and counted a cell as served if a station is within 600 m along the street network.\n\nShare of each group within 600 m of a station along the street network\n\n\nGroup\nPeople (approx.)\nWithin 600 m of a station\n\n\n\n\nAll residents\n1.57 million\n40.6%\n\n\nResidents below the poverty line\n343,000\n43.2%\n\n\nResidents of colour\n1.05 million\n37.5%\n\n\nPeople in car-free households\n430,000\n53.9%\n\n\n\nCar-free households are better served than average because so many of them live in the dense core. Residents of colour are slightly less well served than the population as a whole.",
+    "crumbs": [
+      "Results",
+      "Maps and priority sites"
+    ]
+  },
+  {
+    "objectID": "results.html#where-to-grow",
+    "href": "results.html#where-to-grow",
+    "title": "Maps and priority sites",
+    "section": "Where to grow",
+    "text": "Where to grow\nEach cell shows the trips a new station there is predicted to generate. The numbered markers are the priority sites, which blend predicted demand (60%) with need (40%: households without a car and low income), spaced at least 600 m apart. Candidate cells are those more than 600 m from a station along the street network (and more than 400 m in a straight line, so that a river or rail crossing does not count as a gap) with at least 1,000 residents per km²: 1,130 of 2,308 cells.\n\n\n\n\n\n\n\nFigure 3: Predicted trips for a new station in each unserved grid cell, with the twenty priority sites numbered.\n\n\n\n\nThe twenty priority sites (demand 60%, need 40%)\n\n\n\n\n\n\n\n\n\n\n\nRank\nNeighbourhood\nPredicted trips/day\nDistance to nearest station (m)\nHouseholds without a car\nMedian household income\nPriority score\n\n\n\n\n1\nCobbs Creek\n3.1\n647\n37%\n$36,551\n0.95\n\n\n2\nGrays Ferry\n2.5\n825\n54%\n$36,793\n0.94\n\n\n3\nMantua\n2.5\n747\n43%\n$35,768\n0.94\n\n\n4\nCarroll Park\n2.4\n651\n57%\n$48,179\n0.92\n\n\n5\nAllegheny West\n3.1\n636\n48%\n$55,147\n0.91\n\n\n6\nCobbs Creek\n2.3\n620\n39%\n$37,356\n0.91\n\n\n7\nTioga\n2.3\n644\n42%\n$48,028\n0.90\n\n\n8\nHarrowgate\n2.2\n644\n27%\n$22,229\n0.90\n\n\n9\nKingsessing\n2.2\n880\n36%\n$36,538\n0.90\n\n\n10\nSouthwest Schuylkill\n2.3\n670\n34%\n$39,708\n0.90\n\n\n11\nHaddington\n2.2\n758\n34%\n$40,787\n0.89\n\n\n12\nHarrowgate\n2.9\n1,422\n57%\nnot reported\n0.88\n\n\n13\nJuniata Park\n2.2\n2,344\n34%\n$44,293\n0.88\n\n\n14\nRichmond\n2.8\n752\n40%\nnot reported\n0.87\n\n\n15\nGermantown – Penn Knox\n2.5\n2,004\n47%\nnot reported\n0.86\n\n\n16\nLogan\n2.3\n2,570\n53%\nnot reported\n0.85\n\n\n17\nLogan\n2.0\n711\n59%\n$35,847\n0.84\n\n\n18\nRichmond\n2.3\n1,059\n32%\n$58,417\n0.84\n\n\n19\nCarroll Park\n2.0\n708\n37%\n$24,120\n0.84\n\n\n20\nStanton\n2.0\n770\n39%\n$33,970\n0.83\n\n\n\n“Not reported” marks tracts where the ACS suppresses median income; those cells take the citywide median in the need score. Most of the sites extend the network outward from its present edge, with a median distance of 750 m to the nearest station. The model expects 2–3 trips a day at each, against a median of 10.4 at existing stations, and the stations opened in 2026 suggest that this is, if anything, optimistic for outer neighbourhoods in their first months.",
+    "crumbs": [
+      "Results",
+      "Maps and priority sites"
+    ]
+  },
+  {
+    "objectID": "results.html#what-the-equity-weight-changes",
+    "href": "results.html#what-the-equity-weight-changes",
+    "title": "Maps and priority sites",
+    "section": "What the equity weight changes",
+    "text": "What the equity weight changes\n\nWhat the equity weight changes across the twenty sites\n\n\n\nDemand only\nDemand 60% + need 40%\n\n\n\n\nPredicted trips per day, all 20 sites\n70.9\n48.1\n\n\nMedian household income\n$96,806\n$37,075\n\n\nHouseholds without a car (median)\n16.9%\n39.7%\n\n\nResidents of colour (median)\n40.7%\n94.0%\n\n\nResidents below poverty (median)\n10.0%\n27.7%\n\n\n\nOnly 4 of the 20 sites are the same in both lists (in Cobbs Creek, Allegheny West, Harrowgate and Richmond). Ranked on demand alone, the list is led by Grays Ferry, Girard Estates, Fishtown, the Stadium District and Packer Park, higher-income neighbourhoods next to the core, and continues into East Falls, Roxborough and Mount Airy. Adding the need weight moves the list to West and Southwest Philadelphia, North Philadelphia and Kensington, and costs about a third of the predicted trips. The dashboard lets you set that trade-off yourself.",
+    "crumbs": [
+      "Results",
+      "Maps and priority sites"
+    ]
+  },
+  {
+    "objectID": "analysis.html",
+    "href": "analysis.html",
+    "title": "Network, clustering and model",
+    "section": "",
+    "text": "Using the OpenStreetMap bike network, I measured access along streets rather than in straight lines, both for each station and for each cell of a 400 m grid covering the city (2,308 cells). For each site I measured the distance to the nearest Indego station, the nearest Regional Rail, subway or trolley stop and the nearest City bike lane; SEPTA weekday boardings within an 800 m walk; the number of intersections reachable within 800 m; and the average betweenness centrality of those streets (03_network_features.ipynb).\n# everything reachable within a ten-minute (800 m) walk along the street network\nreach = {node: nx.single_source_dijkstra_path_length(Gu, node, cutoff=WALK_M, weight=\"length\")\n         for node in sites[\"node\"].unique()}\nbc = nx.betweenness_centrality(nx.Graph(Gu), k=BETWEENNESS_K, weight=\"length\", seed=42)\n\n\n\n\n\n\nFigure 1: Left: network distance to the nearest Indego station. Right: SEPTA weekday boardings within an 800 m walk.\n\n\n\nThe access gap is stark. Nearly three in five grid cells (58%) are more than 2 km from a station along the street network. The whole of the Northeast, the Northwest from Mount Airy to Chestnut Hill and Upper Roxborough, and the Southwest around Eastwick and the airport lie outside the system.",
+    "crumbs": [
+      "Methodology",
+      "Network, clustering and model"
+    ]
+  },
+  {
+    "objectID": "analysis.html#network",
+    "href": "analysis.html#network",
+    "title": "Network, clustering and model",
+    "section": "",
+    "text": "Using the OpenStreetMap bike network, I measured access along streets rather than in straight lines, both for each station and for each cell of a 400 m grid covering the city (2,308 cells). For each site I measured the distance to the nearest Indego station, the nearest Regional Rail, subway or trolley stop and the nearest City bike lane; SEPTA weekday boardings within an 800 m walk; the number of intersections reachable within 800 m; and the average betweenness centrality of those streets (03_network_features.ipynb).\n# everything reachable within a ten-minute (800 m) walk along the street network\nreach = {node: nx.single_source_dijkstra_path_length(Gu, node, cutoff=WALK_M, weight=\"length\")\n         for node in sites[\"node\"].unique()}\nbc = nx.betweenness_centrality(nx.Graph(Gu), k=BETWEENNESS_K, weight=\"length\", seed=42)\n\n\n\n\n\n\nFigure 1: Left: network distance to the nearest Indego station. Right: SEPTA weekday boardings within an 800 m walk.\n\n\n\nThe access gap is stark. Nearly three in five grid cells (58%) are more than 2 km from a station along the street network. The whole of the Northeast, the Northwest from Mount Airy to Chestnut Hill and Upper Roxborough, and the Southwest around Eastwick and the airport lie outside the system.",
+    "crumbs": [
+      "Methodology",
+      "Network, clustering and model"
+    ]
+  },
+  {
+    "objectID": "analysis.html#types",
+    "href": "analysis.html#types",
+    "title": "Network, clustering and model",
+    "section": "Station types (Q2)",
+    "text": "Station types (Q2)\nK-means grouped the 326 stations with at least 200 trips on their hourly and weekday trip shares, member share, round-trip share and median trip length. The silhouette score was highest at k = 5 (0.19). That score is modest: the types are real, but many stations sit between them (04_clustering.ipynb).\nfor k in range(2, 9):\n    km = KMeans(n_clusters=k, n_init=20, random_state=42).fit(Xs)\n    scores.append({\"k\": k, \"inertia\": km.inertia_, \"silhouette\": silhouette_score(Xs, km.labels_)})\n\n\n\n\n\n\nFigure 2: Choosing k: inertia and silhouette score.\n\n\n\n\n\n\n\n\n\nFigure 3: Hourly and weekday profile of each station type.\n\n\n\n\nThe five station types\n\n\n\n\n\n\n\n\n\nType\nStations\nMedian trips/day\nWhat sets it apart\nWhere\n\n\n\n\nResidential\n128\n10.1\nStrongest morning peak (23% of trips start 7–10 a.m.); 92% members\nGraduate Hospital, Fairmount, Point Breeze, Hawthorne\n\n\nMixed use\n109\n12.3\nClose to the system average in every hour; busier evenings\nRittenhouse, Fishtown, Old City, Northern Liberties\n\n\nWorkplace & transit hub\n51\n20.3\nSharp evening peak (35% of trips start 4–7 p.m.); quietest at weekends\nUniversity City, Logan Square, Market Street, 30th Street\n\n\nLeisure & trails\n32\n3.0\n39% of trips at weekends, 21% round trips, median ride 25 minutes\nKelly Drive, East and West Park, Navy Yard\n\n\nEvent venue\n6\n10.0\n41% of trips start 7–11 p.m.; only 62% members\nStadium District, Lemon Hill\n\n\n\nThe two largest types are mirror images of one another: residential stations send riders out in the morning, and workplace and transit-hub stations send them home in the evening.",
+    "crumbs": [
+      "Methodology",
+      "Network, clustering and model"
+    ]
+  },
+  {
+    "objectID": "analysis.html#model",
+    "href": "analysis.html#model",
+    "title": "Network, clustering and model",
+    "section": "Ridership model (Q1)",
+    "text": "Ridership model (Q1)\nA random forest predicts each station’s average daily trips (on a log scale) from 15 features of its surroundings, and a ridge regression serves as the baseline. Both were evaluated with spatial cross-validation: the 304 stations open for at least 180 days were grouped into 35 blocks of 2 km, and whole blocks were held out in five folds, so the accuracy reflects performance in unfamiliar parts of the city (05_ridership_model.ipynb).\nmodels = {\n    \"Ridge regression (baseline)\": make_pipeline(SimpleImputer(strategy=\"median\"), StandardScaler(), RidgeCV(alphas=np.logspace(-2, 3, 20))),\n    \"Random forest\": make_pipeline(SimpleImputer(strategy=\"median\"),\n        RandomForestRegressor(n_estimators=500, min_samples_leaf=3, max_features=0.5, random_state=42, n_jobs=-1)),\n}\ncv = GroupKFold(n_splits=5)          # whole 2 km blocks are held out together\nfor name, model in models.items():\n    p = cross_val_predict(model, X, y, cv=cv, groups=groups)\nI left race out of the predictors on purpose. A model trained on today’s stations would learn that majority-Black and Latino neighbourhoods have lower ridership, partly because those neighbourhoods have had fewer and sparser stations, and it would then rank them lower. Race is kept only to describe who the recommended sites would serve.\n\nAccuracy on held-out blocks\n\n\n\n\n\n\n\nModel\nR² (log daily trips, held-out blocks)\nMean absolute error (trips/day)\n\n\n\n\nRidge regression (baseline)\n0.62\n6.3\n\n\nRandom forest\n0.70\n5.2\n\n\n\n\n\n\n\n\n\nFigure 4: Observed against predicted trips per day for held-out blocks.\n\n\n\nThe forest under-predicts the busiest stations (above about 35 trips a day), such as 15th & Spruce (67 trips a day), 23rd & South and Broad & Carpenter, which draw on features the model does not see.\n\n\n\n\n\n\nFigure 5: Permutation importance: the drop in R² when each feature is shuffled.\n\n\n\n\n\n\n\n\n\nFigure 6: Partial dependence on the three most important features.\n\n\n\nDistance to City Hall dominates: shuffling it costs 0.60 of R², and predicted trips fall steeply between 3 and 4 km from the centre. The number of stations within a ten-minute walk comes second (0.10): ridership rises until about eight neighbouring stations and then levels off, which is the network effect of a dense system. The poverty rate comes third (0.04), with a modest decline in tracts above about 20% poverty. Transit boardings, bike lanes and street connectivity each add little once location is known.\n\nTest on stations the model never saw\nTwenty-six stations that opened between April and September 2026 had too short a history to enter training, which makes them an independent test. After adjusting their spring and summer averages for season, the model ranks them almost perfectly (Spearman correlation 0.91), but it over-predicts their level (median 14.6 predicted against 8.0 observed trips a day), as is to be expected of stations that are still building ridership. The eight new stations in outer neighbourhoods record 0.3–5.7 trips a day against predictions of 1.3–3.4.\n\n\n\n\n\n\nFigure 7: Stations opened in 2026: observed (season-adjusted) against predicted trips per day.",
+    "crumbs": [
+      "Methodology",
+      "Network, clustering and model"
+    ]
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Code, reports and references",
+    "section": "",
+    "text": "All code, notebooks, processed data and documents are in the public repository emmanuelsampson-prog/indego-siting.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nSix notebooks, run in order, with their outputs\n\n\ndashboard/\nThe Panel dashboard (app.py) and the data it reads\n\n\ndata/processed/\nCleaned and derived data: stations, grid cells, network features, clusters, model results and priority sites\n\n\nsite/\nSource of this website (Quarto)\n\n\nreports/\nThe submission report, the full report and the slides (PDF and Word)\n\n\ndocs/\nThe rendered website\n\n\n\nRaw downloads (data/raw/) and the full trip file are not stored in the repository; notebook 01 collects them again.",
+    "crumbs": [
+      "Code, reports and references"
+    ]
+  },
+  {
+    "objectID": "resources.html#repository",
+    "href": "resources.html#repository",
+    "title": "Code, reports and references",
+    "section": "",
+    "text": "All code, notebooks, processed data and documents are in the public repository emmanuelsampson-prog/indego-siting.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nSix notebooks, run in order, with their outputs\n\n\ndashboard/\nThe Panel dashboard (app.py) and the data it reads\n\n\ndata/processed/\nCleaned and derived data: stations, grid cells, network features, clusters, model results and priority sites\n\n\nsite/\nSource of this website (Quarto)\n\n\nreports/\nThe submission report, the full report and the slides (PDF and Word)\n\n\ndocs/\nThe rendered website\n\n\n\nRaw downloads (data/raw/) and the full trip file are not stored in the repository; notebook 01 collects them again.",
+    "crumbs": [
+      "Code, reports and references"
+    ]
+  },
+  {
+    "objectID": "resources.html#notebooks",
+    "href": "resources.html#notebooks",
+    "title": "Code, reports and references",
+    "section": "Notebooks",
+    "text": "Notebooks\n\n\n\nNotebook\nWhat it does\n\n\n\n\n01_data_collection.ipynb\nScrapes Indego’s data pages for the quarterly trip files; reads the GBFS feed, the Census (via Census Reporter), SEPTA ridership and City bike lanes through their APIs; downloads the OpenStreetMap bike network\n\n\n02_cleaning_eda.ipynb\nCleans 2.89 million trips and builds station metrics, usage profiles and exploratory figures\n\n\n03_network_features.ipynb\nBuilds the 400 m grid and measures network distance, 800 m walk reach, transit boardings and centrality with OSMnx\n\n\n04_clustering.ipynb\nGroups stations into usage types with k-means\n\n\n05_ridership_model.ipynb\nRandom forest with spatial cross-validation, the test on 2026 stations, and the priority sites\n\n\n06_visualizations.ipynb\nInteractive Folium maps and linked Altair charts for this site\n\n\n\nTo run the dashboard locally: panel serve dashboard/app.py --show.",
+    "crumbs": [
+      "Code, reports and references"
+    ]
+  },
+  {
+    "objectID": "resources.html#reports-and-slides",
+    "href": "resources.html#reports-and-slides",
+    "title": "Code, reports and references",
+    "section": "Reports and slides",
+    "text": "Reports and slides\n\nSubmission report (PDF)\nFull report (PDF)\nPresentation slides (PDF)",
+    "crumbs": [
+      "Code, reports and references"
+    ]
+  },
+  {
+    "objectID": "resources.html#data-sources",
+    "href": "resources.html#data-sources",
+    "title": "Code, reports and references",
+    "section": "Data sources",
+    "text": "Data sources\n\nIndego. Trip data and station table. https://www.rideindego.com/about/data/; GBFS feed, https://gbfs.bcycle.com/bcycle_indego/gbfs.json\nSEPTA. Ridership statistics (bus and trolley stops, Regional Rail, Market-Frankford and Broad Street Lines). OpenDataPhilly. https://opendataphilly.org/datasets/septa-ridership-statistics\nCity of Philadelphia Streets Department. Bike Network. OpenDataPhilly. https://opendataphilly.org/datasets/bike-network\nU.S. Census Bureau. American Community Survey 2024 5-year estimates, via Census Reporter (https://censusreporter.org), and 2024 TIGER/Line cartographic boundaries.\nOpenStreetMap contributors. Street and bike network (ODbL), via the Overpass API. https://www.openstreetmap.org/copyright\nAzavea and OpenDataPhilly. Philadelphia neighbourhoods. https://github.com/opendataphilly/open-geo-data",
+    "crumbs": [
+      "Code, reports and references"
+    ]
+  },
+  {
+    "objectID": "resources.html#software",
+    "href": "resources.html#software",
+    "title": "Code, reports and references",
+    "section": "Software",
+    "text": "Software\nPython with pandas, GeoPandas, OSMnx, NetworkX, scikit-learn, Folium, Altair and Panel; the website is built with Quarto.",
+    "crumbs": [
+      "Code, reports and references"
+    ]
+  },
+  {
+    "objectID": "conclusion.html",
+    "href": "conclusion.html",
+    "title": "Conclusions and recommendations",
+    "section": "",
+    "text": "Q1. What makes a station busy? Above all, where it is. Across 304 established stations, distance to City Hall carries most of the random forest’s predictive weight, and predicted trips fall steeply between 3 and 4 km from the centre. The second ingredient is the network itself: a station with more neighbours within a ten-minute walk is used more, up to about eight neighbours. Tested on whole blocks of the city it had not seen, the model explains 70% of the variation in log daily trips, with a mean absolute error of 5.2 trips a day, and its ranking of the 26 stations opened in 2026 closely matched their observed use (Spearman 0.91).\nQ2. Do stations fall into types? Yes, though the boundaries are soft (silhouette 0.19). Residential stations (128) send riders out in the morning, workplace and transit-hub stations (51) send them home in the evening, and mixed-use stations (109) are busy all day. Thirty-two leisure and trail stations along the Schuylkill and in Fairmount Park are used at weekends for longer round trips, and six event-venue stations come alive on stadium and festival evenings.\nQ3. Where should Indego grow, and who would benefit? Four in ten Philadelphians live within a 600 m walk of a station. Ranked on predicted demand alone, the best unserved sites lie in higher-income neighbourhoods next to the core. Giving need 40% of the weight moves the list to Cobbs Creek, Grays Ferry, Mantua, Carroll Park, Tioga, Kingsessing, Harrowgate, Richmond and Logan, where the median household earns $37,100 and two in five households have no car, while costing about a third of the predicted trips.\n\nThe list is a screening tool, not a final plan. The dashboard makes the value judgement explicit: anyone can see how many predicted trips an equity weight costs, and what it buys.",
+    "crumbs": [
+      "Conclusions and recommendations"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#conclusions",
+    "href": "conclusion.html#conclusions",
+    "title": "Conclusions and recommendations",
+    "section": "",
+    "text": "Q1. What makes a station busy? Above all, where it is. Across 304 established stations, distance to City Hall carries most of the random forest’s predictive weight, and predicted trips fall steeply between 3 and 4 km from the centre. The second ingredient is the network itself: a station with more neighbours within a ten-minute walk is used more, up to about eight neighbours. Tested on whole blocks of the city it had not seen, the model explains 70% of the variation in log daily trips, with a mean absolute error of 5.2 trips a day, and its ranking of the 26 stations opened in 2026 closely matched their observed use (Spearman 0.91).\nQ2. Do stations fall into types? Yes, though the boundaries are soft (silhouette 0.19). Residential stations (128) send riders out in the morning, workplace and transit-hub stations (51) send them home in the evening, and mixed-use stations (109) are busy all day. Thirty-two leisure and trail stations along the Schuylkill and in Fairmount Park are used at weekends for longer round trips, and six event-venue stations come alive on stadium and festival evenings.\nQ3. Where should Indego grow, and who would benefit? Four in ten Philadelphians live within a 600 m walk of a station. Ranked on predicted demand alone, the best unserved sites lie in higher-income neighbourhoods next to the core. Giving need 40% of the weight moves the list to Cobbs Creek, Grays Ferry, Mantua, Carroll Park, Tioga, Kingsessing, Harrowgate, Richmond and Logan, where the median household earns $37,100 and two in five households have no car, while costing about a third of the predicted trips.\n\nThe list is a screening tool, not a final plan. The dashboard makes the value judgement explicit: anyone can see how many predicted trips an equity weight costs, and what it buys.",
+    "crumbs": [
+      "Conclusions and recommendations"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#limitations",
+    "href": "conclusion.html#limitations",
+    "title": "Conclusions and recommendations",
+    "section": "Limitations",
+    "text": "Limitations\n\nLimitations and their effects\n\n\n\n\n\n\nLimitation\nEffect on the results\n\n\n\n\nRidership reflects where stations already are. The model learns from a network concentrated in the core.\nPredictions for outer neighbourhoods are extrapolations; the 2026 stations suggest they are, if anything, optimistic for the first months.\n\n\nOne station at a time. The model predicts each station on its own.\nIt cannot capture the network effect of adding several stations together.\n\n\nDistance to City Hall is a proxy. It stands in for jobs, destinations and tourism that the model does not measure directly.\nThe model says where demand is but not fully why.\n\n\nData vintages. Census figures are five-year averages, SEPTA ridership is a single season, and cell populations are estimated from tract densities.\nSmall differences between neighbouring cells should not be over-read.\n\n\nDock capacity. It comes from a single GBFS snapshot, and Indego’s feed has no capacity field, so it is approximated by bikes plus open docks.\nUnmet demand at full or empty stations is not measured.",
+    "crumbs": [
+      "Conclusions and recommendations"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#recommendations",
+    "href": "conclusion.html#recommendations",
+    "title": "Conclusions and recommendations",
+    "section": "Recommendations",
+    "text": "Recommendations\n\nGrow in clusters. Because ridership rises with the number of nearby stations, Indego should extend into new neighbourhoods with several stations at once rather than single stations at the edge of the network.\nMake the equity weight explicit. Use a stated weight for need, such as the 40% tested here, and publish what it costs in predicted trips, so that the trade-off is decided openly.\nStart with the priority neighbourhoods. The equity-weighted list concentrates in West and Southwest Philadelphia, North Philadelphia and Kensington, where two in five households at the chosen sites have no car.\nTrack the 2026 stations. Re-test the model once the stations opened in 2026 have a full year of trips, and recalibrate its predictions for outer neighbourhoods.\nAdd jobs and destinations. Include employment data (LEHD counts of jobs by block) so that the model can tell why the centre is busy, not only that it is.\nCollect dock availability over time. Record station status regularly to measure unmet demand at stations that are often full or empty.",
+    "crumbs": [
+      "Conclusions and recommendations"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#acknowledgements",
+    "href": "conclusion.html#acknowledgements",
+    "title": "Conclusions and recommendations",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements\nData: Indego (City of Philadelphia and Bicycle Transit Systems), SEPTA, City of Philadelphia Streets Department, U.S. Census Bureau (via Census Reporter), OpenDataPhilly and Azavea (neighbourhoods), © OpenStreetMap contributors (ODbL).",
+    "crumbs": [
+      "Conclusions and recommendations"
+    ]
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "Data collection and cleaning",
+    "section": "",
+    "text": "All data is public, and every dataset is collected in code in notebooks/01_data_collection.ipynb. Each step saves its download under data/raw/ and reuses it on later runs.",
+    "crumbs": [
+      "Methodology",
+      "Data collection and cleaning"
+    ]
+  },
+  {
+    "objectID": "data.html#collecting-the-trip-files",
+    "href": "data.html#collecting-the-trip-files",
+    "title": "Data collection and cleaning",
+    "section": "Collecting the trip files",
+    "text": "Collecting the trip files\nThe Indego data page now links only the 2015–2017 files, so the notebook reads the page first and then looks for each newer quarter in the site’s upload folders, newest first, until it has eight quarters:\npage = session.get(INDEGO_DATA_PAGE, timeout=60)\nsoup = BeautifulSoup(page.text, \"html.parser\")\nfor a in soup.find_all(\"a\", href=True):\n    href, text = a[\"href\"], a.get_text(\" \", strip=True)\n    if href.lower().split(\"?\")[0].endswith(\".zip\") and (yq := year_quarter(href, text)):\n        found[yq] = requests.compat.urljoin(INDEGO_DATA_PAGE, href)\n\ndef probe_quarter(y, q):\n    \"\"\"Look for indego-trips-YYYY-qN.zip in the upload folders of the months after the quarter ends.\"\"\"\n    ...\nSEPTA ridership and the City’s bike network are read from their ArcGIS REST services, the Census tables from the Census Reporter API, and the OpenStreetMap bike network from the Overpass API with OSMnx’s own bike filter.\nTwo sources had changed since I wrote the proposal. Indego’s data page now lists only the 2015–2017 files, although the newer quarters are still published on the site, so the notebook looks for them by their file-name pattern. The Census Data API now refuses requests without a key, so the notebook uses a key when one is set and otherwise falls back to Census Reporter, which serves the same ACS tables. I also added Market-Frankford and Broad Street Line ridership to the SEPTA layers, since Center City’s busiest transit would otherwise be missing.",
+    "crumbs": [
+      "Methodology",
+      "Data collection and cleaning"
+    ]
+  },
+  {
+    "objectID": "data.html#cleaning",
+    "href": "data.html#cleaning",
+    "title": "Data collection and cleaning",
+    "section": "Cleaning",
+    "text": "Cleaning\nOf 2,888,040 trips, I removed 30 with missing times, stations or coordinates, 10,223 shorter than 1 minute or longer than 4 hours, and 18 from Indego’s virtual station, leaving 2,877,769 trips from 1 October 2024 to 30 September 2026 (02_cleaning_eda.ipynb). Trips started at 339 stations. Stations open for less than 180 days of the period (35 of them, including temporary stations opened for the 2026 World Cup) stay on the maps but are left out of the model, because their averages are unreliable.\nMembers made 88.7% of trips and electric bikes 67.8%. The median station recorded 10.4 trips a day over the two years, with clear summer peaks and a winter trough of about a third of the summer volume.\n\n\n\n\n\n\nFigure 1: When trips start: weekday commuting peaks at 8 a.m. and 5 p.m.; weekend trips build through the afternoon.\n\n\n\n\n\n\n\n\n\nFigure 2: Indego trips per month, October 2024 to September 2026.\n\n\n\n\n\n\n\n\n\nFigure 3: Stations sized by average daily trips, over median household income.",
+    "crumbs": [
+      "Methodology",
+      "Data collection and cleaning"
+    ]
+  }
+]

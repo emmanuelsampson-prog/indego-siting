@@ -1,0 +1,16 @@
+# Python 3.10 or newer
+jupyterlab
+requests
+beautifulsoup4
+pandas>=2.0
+pyarrow
+geopandas>=1.0
+osmnx>=2.0
+networkx
+scipy
+scikit-learn>=1.3
+matplotlib
+folium
+branca
+altair>=5
+panel>=1.4

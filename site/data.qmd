@@ -1,0 +1,51 @@
+---
+title: "Data collection and cleaning"
+subtitle: "Six public sources, all collected in code"
+---
+
+All data is public, and every dataset is collected in code in `notebooks/01_data_collection.ipynb`. Each step saves its download under `data/raw/` and reuses it on later runs.
+
+| Source | What it provides | How it was collected |
+|---|---|---|
+| [Indego trip data](https://www.rideindego.com/about/data/) | 2,888,040 trips, 2024 Q4 to 2026 Q3 (eight quarters) | Scraped the data page, then searched the site's upload folders for newer quarterly ZIPs that the page no longer links |
+| Indego station table and [GBFS feed](https://gbfs.bcycle.com/bcycle_indego/gbfs.json) | Station names and status; locations and docks (325 stations, 5,511 docks on 24 November 2026) | Dated CSV; JSON API |
+| [SEPTA ridership statistics](https://opendataphilly.org/datasets/septa-ridership-statistics) | Average weekday boardings at bus and trolley stops (Summer 2025), Regional Rail stations (2024) and Market-Frankford and Broad Street Line stations | ArcGIS REST API |
+| [City bike network](https://opendataphilly.org/datasets/bike-network) | 546 km of bike lanes, separated lanes and sharrows | ArcGIS REST API |
+| U.S. Census ACS 2024 5-year | Tract population, income, car ownership, commuting, race and poverty for 408 tracts | Census Reporter API (the Census Data API now requires a key); TIGER 2024 tract boundaries |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Routable bike network: 77,612 intersections and 110,931 street segments | Overpass API with OSMnx's bike filter, built into a graph with OSMnx |
+| [Philadelphia neighbourhoods](https://github.com/opendataphilly/open-geo-data) | Neighbourhood names for labelling stations and sites | GitHub (OpenDataPhilly) |
+
+: Data sources and how each was collected {.striped}
+
+## Collecting the trip files
+
+The Indego data page now links only the 2015–2017 files, so the notebook reads the page first and then looks for each newer quarter in the site's upload folders, newest first, until it has eight quarters:
+
+```{.python}
+page = session.get(INDEGO_DATA_PAGE, timeout=60)
+soup = BeautifulSoup(page.text, "html.parser")
+for a in soup.find_all("a", href=True):
+    href, text = a["href"], a.get_text(" ", strip=True)
+    if href.lower().split("?")[0].endswith(".zip") and (yq := year_quarter(href, text)):
+        found[yq] = requests.compat.urljoin(INDEGO_DATA_PAGE, href)
+
+def probe_quarter(y, q):
+    """Look for indego-trips-YYYY-qN.zip in the upload folders of the months after the quarter ends."""
+    ...
+```
+
+SEPTA ridership and the City's bike network are read from their ArcGIS REST services, the Census tables from the Census Reporter API, and the OpenStreetMap bike network from the Overpass API with OSMnx's own bike filter.
+
+Two sources had changed since I wrote the proposal. Indego's data page now lists only the 2015–2017 files, although the newer quarters are still published on the site, so the notebook looks for them by their file-name pattern. The Census Data API now refuses requests without a key, so the notebook uses a key when one is set and otherwise falls back to Census Reporter, which serves the same ACS tables. I also added Market-Frankford and Broad Street Line ridership to the SEPTA layers, since Center City's busiest transit would otherwise be missing.
+
+## Cleaning
+
+Of 2,888,040 trips, I removed 30 with missing times, stations or coordinates, 10,223 shorter than 1 minute or longer than 4 hours, and 18 from Indego's virtual station, leaving **2,877,769 trips** from 1 October 2024 to 30 September 2026 (`02_cleaning_eda.ipynb`). Trips started at 339 stations. Stations open for less than 180 days of the period (35 of them, including temporary stations opened for the 2026 World Cup) stay on the maps but are left out of the model, because their averages are unreliable.
+
+Members made 88.7% of trips and electric bikes 67.8%. The median station recorded 10.4 trips a day over the two years, with clear summer peaks and a winter trough of about a third of the summer volume.
+
+![When trips start: weekday commuting peaks at 8 a.m. and 5 p.m.; weekend trips build through the afternoon.](figures/trips_by_hour.png){#fig-hour}
+
+![Indego trips per month, October 2024 to September 2026.](figures/trips_monthly.png){#fig-monthly}
+
+![Stations sized by average daily trips, over median household income.](figures/station_map_static.png){#fig-stations}

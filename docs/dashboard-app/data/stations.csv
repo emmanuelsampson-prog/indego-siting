@@ -1,0 +1,340 @@
+kiosk,station_name,lat,lon,avg_daily_starts,cluster_label
+3004,Municipal Services Building Plaza,39.95371,-75.16423,19.41718,Workplace & transit hub
+3005,"Welcome Park, NPS",39.94733,-75.14403,21.29315,Mixed use
+3006,40th & Spruce,39.9522,-75.20311,18.92329,Mixed use
+3007,"11th & Pine, Kahn Park",39.94517,-75.15993,32.10959,Mixed use
+3008,Temple University Station,39.98081,-75.15067,8.6,Workplace & transit hub
+3009,33rd & Market,39.95576,-75.18982,22.79315,Workplace & transit hub
+3010,15th & Spruce,39.94711,-75.16618,66.67397,Mixed use
+3012,21st & Catharine,39.94218,-75.17747,32.79726,Residential
+3014,"21st & Winter, Franklin Institute",39.95886,-75.17369,9.33973,Residential
+3015,"4th & Walnut, NPS",39.94735,-75.14886,12.10411,Workplace & transit hub
+3016,"11th & Poplar, John F. Street Community Center",39.96892,-75.1547,4.06438,Residential
+3017,6th & Berks,39.98003,-75.14371,10.10411,Residential
+3018,12th & Filbert,39.95273,-75.15979,27.45205,Mixed use
+3019,6th & Race,39.95403,-75.14983,8.14795,Workplace & transit hub
+3020,University City Station,39.94855,-75.19007,41.56849,Workplace & transit hub
+3021,18th & JFK,39.9539,-75.16902,26.12877,Workplace & transit hub
+3022,Amtrak 30th Street Station,39.95472,-75.18323,38.58767,Workplace & transit hub
+3024,"43rd & Chester, Clark Park",39.94822,-75.20908,8.56438,Residential
+3025,11th & Washington,39.93724,-75.1612,25.37534,Residential
+3026,2nd & Lombard,39.94182,-75.1455,24.26849,Mixed use
+3028,4th & Bainbridge,39.94061,-75.14958,39.78875,Mixed use
+3029,36th & Sansom,39.9538,-75.19479,26.36575,Workplace & transit hub
+3030,Darien & Catharine,39.93935,-75.15716,29.74802,Residential
+3031,13th & Montgomery,39.98005,-75.15522,12.98356,Workplace & transit hub
+3032,23rd & South,39.94527,-75.17971,49.44932,Residential
+3033,10th & Chestnut,39.95005,-75.15672,20.45205,Workplace & transit hub
+3034,11th & Reed,39.93315,-75.16248,29.63562,Residential
+3035,Dornsife Center,39.96271,-75.19419,19.67534,Residential
+3037,Pennsylvania Convention Center,39.95424,-75.16138,22.42055,Mixed use
+3038,The Children's Hospital of Philadelphia (CHOP),39.94781,-75.19409,28.01644,Workplace & transit hub
+3039,Broad & Girard,39.97157,-75.15993,10.04384,Mixed use
+3040,17th & Spring Garden,39.96289,-75.16606,19.42055,Workplace & transit hub
+3041,"Girard Station, MFL",39.96849,-75.13546,22.07808,Mixed use
+3046,2nd & Market,39.95012,-75.14472,23.5503,Mixed use
+3047,"Independence Mall, NPS",39.95073,-75.14947,16.83836,Workplace & transit hub
+3049,Foglietta Plaza,39.94509,-75.1425,20.12055,Mixed use
+3051,23rd & Fairmount,39.96744,-75.17507,30.8137,Residential
+3052,9th & Locust,39.94732,-75.15695,28.87534,Workplace & transit hub
+3053,Point Breeze & Tasker,39.93231,-75.18154,24.00274,Residential
+3054,Rodin Museum,39.9625,-75.1742,32.09315,Residential
+3055,8th & Market,39.95112,-75.15457,17.70959,Workplace & transit hub
+3056,Broad & Oxford,39.97669,-75.15813,12.3863,Mixed use
+3057,Philadelphia Museum of Art,39.96439,-75.17987,24.98356,Leisure & trails
+3058,20th & Fairmount,39.96716,-75.17001,22.81641,Residential
+3059,"Spring Garden Station, BSL",39.96244,-75.16121,37.14247,Mixed use
+3060,Free Library of Philadelphia - Central Library,39.95923,-75.17036,8.80137,Workplace & transit hub
+3061,23rd & Market,39.95425,-75.17761,32.16129,Workplace & transit hub
+3062,24th & Sansom,39.95197,-75.17943,12.16169,Workplace & transit hub
+3063,17th & Pine,39.94633,-75.1698,34.67397,Residential
+3064,"18th & Washington, Chew Playground",39.9384,-75.17327,27.2589,Residential
+3065,Girard & Hutchinson,39.9707,-75.15171,3.93973,Mixed use
+3066,19th & Lombard,39.94561,-75.17348,36.76575,Residential
+3067,"39th & Mt. Vernon, Mantua Haverford Community Center",39.96411,-75.19973,5.27534,Residential
+3068,Broad & Federal,39.93549,-75.16711,19.05479,Residential
+3069,4th & Christian,39.93704,-75.15038,22.72192,Residential
+3072,Front & Carpenter,39.93445,-75.14541,16.38904,Residential
+3073,9th & Spring Garden,39.96143,-75.15242,19.38904,Mixed use
+3074,44th & Walnut,39.95511,-75.20987,18.51096,Residential
+3075,Fairmount & Ridge,39.96718,-75.16125,19.96164,Mixed use
+3077,17th & Girard,39.97207,-75.16351,9.54658,Residential
+3078,19th & Market,39.95355,-75.17192,21.81507,Workplace & transit hub
+3086,Broad & Christian,39.94019,-75.16691,11.22192,Residential
+3088,3rd & Girard,39.96984,-75.1418,13.03973,Mixed use
+3093,33rd & Diamond,39.98837,-75.18701,2.28356,Leisure & trails
+3096,29th & Dauphin,39.99119,-75.17975,1.43836,Residential
+3097,"Berks Station, MFL",39.97888,-75.13339,12.27123,Mixed use
+3098,10th & Federal,39.93431,-75.16042,19.10959,Residential
+3099,4th & Washington,39.93401,-75.15094,12.76438,Residential
+3100,Moyamensing & Tasker,39.92777,-75.15103,28.02877,Residential
+3101,11th & South,39.94295,-75.15955,34.97945,Residential
+3102,Pennsylvania & Fairmount Perelman Building,39.96759,-75.17952,30.50685,Residential
+3104,34th & Mantua,39.96664,-75.19209,9.2054,Residential
+3106,33rd & Dauphin,39.99179,-75.18637,1.7589,Leisure & trails
+3107,33rd & Reservoir,39.98203,-75.18866,4.02329,Leisure & trails
+3110,Del. River Trail & Penn St.,39.96175,-75.13641,16.5,Mixed use
+3111,"Parkside & Belmont, Case Building",39.97779,-75.21323,3.46712,Leisure & trails
+3112,48th & Spruce,39.95373,-75.21825,12.59452,Residential
+3113,Philadelphia Zoo,39.97472,-75.19781,3.1589,Leisure & trails
+3114,22nd & Federal,39.93775,-75.18012,19.86164,Residential
+3115,"19th & Girard, PTTI",39.97263,-75.16757,6.26575,Residential
+3116,Barnes Foundation,39.96006,-75.17198,14.33288,Mixed use
+3117,ParkWest Town Center,39.97841,-75.22399,2.95753,Mixed use
+3118,"46th Street Station, MFL",39.95866,-75.21323,7.90959,Residential
+3119,42nd & Lancaster,39.96674,-75.20799,3.8,Residential
+3120,31st & Girard,39.97522,-75.18669,17.16712,Residential
+3123,22nd & Cecil B. Moore,39.98004,-75.17088,4.15342,Residential
+3124,Race Street Pier,39.95367,-75.13956,19.88767,Mixed use
+3125,15th & South,39.94391,-75.16735,26.69041,Mixed use
+3150,"15th & Castle, DiSilvestro Playground",39.92884,-75.17021,16.56438,Residential
+3152,"40th & Baltimore, Trolley Portal",39.94993,-75.20286,6.39863,Workplace & transit hub
+3154,12th & Callowhill,39.95924,-75.15821,19.56438,Residential
+3155,7th & Fitzwater,39.94018,-75.15442,19.73699,Residential
+3156,20th & Market,39.95381,-75.17407,23.9,Workplace & transit hub
+3157,"8th & Mifflin, Bok Building",39.92545,-75.15954,22.35068,Residential
+3158,Broad & Passyunk,39.92552,-75.16904,12.29041,Mixed use
+3159,38th & Spruce,39.95121,-75.19962,20.26712,Workplace & transit hub
+3160,38th & Market,39.95662,-75.19862,18.50548,Workplace & transit hub
+3161,30th Street Station East,39.95486,-75.18091,36.36994,Workplace & transit hub
+3162,27th & South,39.94595,-75.18475,17.7274,Workplace & transit hub
+3163,25th & Locust,39.94974,-75.18097,37.08493,Residential
+3164,12th & Passyunk,39.92814,-75.16515,23.87123,Residential
+3165,24th & Race SRT,39.95819,-75.1782,25.3863,Residential
+3166,Frankford & Belgrade,39.97195,-75.13445,14.98333,Mixed use
+3168,20th & Sansom,39.95134,-75.17394,24.22376,Mixed use
+3169,2nd & Race,39.95382,-75.14263,19.70685,Mixed use
+3181,Crescent Park,39.89629,-75.17514,2.06575,Leisure & trails
+3182,17th & Sansom,39.95081,-75.16953,21.84165,Mixed use
+3183,15th & Kitty Hawk,39.88994,-75.17679,4.02329,Workplace & transit hub
+3184,Health Sciences Drive,39.94573,-75.19551,9.10137,Workplace & transit hub
+3185,11th & Market,39.95169,-75.15888,39.20959,Workplace & transit hub
+3187,20th & Race,39.95725,-75.17232,12.05479,Workplace & transit hub
+3188,"Broad & Pattison, BSL",39.90471,-75.1734,10.05479,Event venue
+3196,25th & Diamond,39.98717,-75.17477,1.05753,Mixed use
+3197,Broad & Ritner,39.92083,-75.17033,11.48767,Residential
+3200,Ridge & Master,39.97583,-75.16846,6.02466,Residential
+3201,16th & Arch,39.95523,-75.1662,24.16027,Workplace & transit hub
+3203,18th & Christian,39.94077,-75.17227,28.21233,Residential
+3204,17th & Green,39.96437,-75.16582,18.92055,Residential
+3205,17th & JFK,39.95405,-75.16783,21.58904,Workplace & transit hub
+3207,34th & Chestnut,39.95441,-75.192,20.90411,Workplace & transit hub
+3208,34th & Spruce,39.95048,-75.19324,34.21233,Workplace & transit hub
+3209,45th & Baltimore,39.949,-75.21278,10.63288,Residential
+3210,Broad & Diamond,39.98492,-75.15668,12.07671,Mixed use
+3211,Corinthian & Poplar,39.97172,-75.1706,10.06712,Residential
+3212,Schuylkill Banks Pergola,39.96383,-75.18177,26.33014,Leisure & trails
+3213,Broad & Carpenter,39.93887,-75.16663,46.97529,Residential
+3226,2nd & Norris,39.98101,-75.13721,4.04795,Residential
+3233,Race & Franklin,39.95509,-75.15172,1.42329,Mixed use
+3235,16th & Callowhill,39.96,-75.1651,15.95205,Residential
+3236,24th & Pennsylvania,39.96566,-75.17765,11.26027,Residential
+3237,Broad & Oregon,39.91717,-75.17096,8.03973,Mixed use
+3238,6th & S Washington Square,39.94628,-75.15138,15.76471,Workplace & transit hub
+3240,44th & Haverford,39.96277,-75.21185,1.0863,Residential
+3241,52nd & Larchwood - Malcolm X Park,39.95225,-75.22637,5.48356,Residential
+3243,8th & Diamond,39.9835,-75.14743,2.26165,Residential
+3244,Broad & Carpenter,39.93865,-75.16674,33.60488,Workplace & transit hub
+3245,Broad & Cecil B Moore,39.97887,-75.15777,12.77123,Mixed use
+3246,50th & Baltimore,39.94782,-75.22301,7.83014,Residential
+3247,47th & Aspen - Lucien Blackwell,39.96538,-75.21514,1.6863,Residential
+3248,24th & Christian,39.94213,-75.18335,14.58767,Residential
+3249,34th & Arch,39.95784,-75.19079,12.40548,Mixed use
+3250,4th & Wood,39.95673,-75.14575,6.36849,Residential
+3251,29th & Tasker,39.93366,-75.19319,4.42877,Residential
+3252,30th & Oakford,39.93882,-75.19324,8.67945,Residential
+3253,27th & Morris - Vare Recreation Center,39.93074,-75.18924,4.43014,Residential
+3254,16th & Montgomery,39.98091,-75.16065,10.44247,Mixed use
+3255,Broad & Chestnut,39.95095,-75.16438,27.11781,Mixed use
+3256,23rd & Chestnut,39.95269,-75.17779,32.51644,Workplace & transit hub
+3257,2nd & Snyder,39.9216,-75.15,10.10256,Residential
+3258,52nd & Chestnut,39.95828,-75.22424,4.42466,Residential
+3259,Saunders & Pearl,39.95998,-75.19883,10.63562,Residential
+3261,2nd & Brown,39.96304,-75.14099,15.36438,Mixed use
+3263,43rd & Powelton,39.9586,-75.2081,5.43836,Residential
+3264,8th & Spruce,39.94571,-75.15508,23.73425,Workplace & transit hub
+3265,Powelton & Lancaster,39.95957,-75.19633,8.4589,Residential
+3266,Water & Mifflin,39.9237,-75.14701,12.39178,Mixed use
+3267,19th & Oregon,39.918,-75.1796,5.67945,Mixed use
+3268,10th & Oxford,39.97633,-75.15101,3.07808,Residential
+3271,53rd & Baltimore,39.9476,-75.22946,3.07945,Residential
+3272,50th & Haverford,39.96405,-75.22048,2.51918,Residential
+3275,York & Aramingo,39.97576,-75.12157,8.92329,Residential
+3276,12th & Fairmount,39.96569,-75.15679,8.67945,Residential
+3277,20th & Berks,39.98306,-75.16738,4.73699,Mixed use
+3278,22nd & Sedgley,39.99301,-75.1681,0.9326,Mixed use
+3279,13th & Mifflin,39.9265,-75.1668,10.78493,Residential
+3280,50th & Woodland,39.93968,-75.21362,1.7868,Mixed use
+3281,Lindbergh & Wheeler,39.9323,-75.2162,1.81507,Leisure & trails
+3282,10th & Nevada,39.98628,-75.14925,1.11644,Mixed use
+3284,Midvale & Cresson,40.01112,-75.19287,2.07534,Leisure & trails
+3285,5th & Willow,39.95946,-75.14745,10.15068,Mixed use
+3286,6th & Brown,39.96409,-75.14769,8.57808,Residential
+3287,49th & Chester,39.94367,-75.21606,3.26575,Residential
+3291,Ridge & Heritage,40.01022,-75.197,4.9726,Leisure & trails
+3292,5th & Wolf,39.92,-75.1562,8.21644,Residential
+3294,18th & Chestnut,39.95174,-75.17063,20.91918,Mixed use
+3295,12th & Chestnut,39.95028,-75.16027,32.71644,Mixed use
+3296,16th & Chestnut,39.95134,-75.16758,31.88904,Workplace & transit hub
+3297,18th & Vine,39.95821,-75.16901,11.1,Mixed use
+3298,42nd & Woodland,39.94717,-75.20691,2.45068,Residential
+3299,9th & Lombard,39.94332,-75.15698,21.63151,Residential
+3300,Broad & Cherry,39.95511,-75.16287,11.60959,Mixed use
+3301,18th & Walnut,39.95029,-75.17126,30.18767,Mixed use
+3303,41st & Chestnut,39.9559,-75.2053,10.10685,Residential
+3304,7th & South,39.94234,-75.15399,27.49315,Mixed use
+3305,22nd & Lehigh,39.99569,-75.1671,1.15342,Mixed use
+3306,28th & Lehigh,39.99683,-75.17761,0.5,Mixed use
+3307,27th & Clearfield,40.0028,-75.174,0.73699,Mixed use
+3310,Oxford & Glenwood,39.98024,-75.18651,3.37945,Residential
+3313,10th & Oregon,39.9158,-75.1643,3.80411,Mixed use
+3314,Front & Queen,39.93682,-75.14492,12.53425,Residential
+3315,48th & Woodland,39.94235,-75.21138,2.50959,Residential
+3316,16th & Wolf,39.92255,-75.17337,8.63411,Residential
+3318,City Hall South,39.95182,-75.16395,26.14521,Mixed use
+3319,Penn Treaty Park,39.96672,-75.12964,9.96849,Mixed use
+3320,Broad & Master,39.9746,-75.15917,8.46712,Residential
+3321,20th & Cuthbert,39.95485,-75.17298,13.61096,Workplace & transit hub
+3322,7th & Passyunk,39.93638,-75.15526,19.19315,Residential
+3323,Manayunk Bridge,40.02796,-75.2277,2.76849,Leisure & trails
+3324,Kelly Drive - Strawberry Mansion Bridge,39.99484,-75.19242,6.10137,Leisure & trails
+3325,Cedar & Norris,39.9768,-75.12764,6.21233,Residential
+3326,M.L.K. Drive - Strawberry Mansion Bridge,39.99198,-75.19944,3.70822,Leisure & trails
+3327,York & Gaul,39.97759,-75.12442,2.74795,Mixed use
+3328,Kelly Drive Grandstand,39.98798,-75.1995,10.01509,Leisure & trails
+3329,Cresson & Levering,40.02651,-75.22445,2.37311,Leisure & trails
+3331,Girard & Palmer,39.97116,-75.12813,8.85068,Residential
+3332,32nd & Allegheny,40.00537,-75.18143,0.85616,Residential
+3333,18th & JFK Curbside,39.9541,-75.16965,18.85342,Workplace & transit hub
+3334,7th & Dickinson,39.9302,-75.15636,15.08356,Residential
+3335,Main & Shurs,40.02237,-75.218,4.61233,Leisure & trails
+3336,36th & Filbert,39.95719,-75.19388,14.35616,Workplace & transit hub
+3337,6th & Master,39.97318,-75.14612,10.1726,Residential
+3338,54th & Cedar,39.95098,-75.23035,2.79863,Residential
+3340,27th & Pennsylvania,39.96906,-75.18169,18.5589,Residential
+3341,York & Trenton,39.98131,-75.12732,10.07945,Mixed use
+3342,22nd & Spring Garden,39.9639,-75.17385,15.12877,Residential
+3343,21st & Washington,39.93906,-75.17824,8.0,Not clustered (few trips)
+3344,56th & Chestnut,39.95961,-75.23354,3.00685,Mixed use
+3345,5th & Spring Garden,39.9617,-75.14667,18.0863,Mixed use
+3346,6th & Chestnut,39.94883,-75.15097,20.44932,Workplace & transit hub
+3347,9th & Race,39.95484,-75.15449,13.00185,Mixed use
+3349,25th & Wharton,39.93651,-75.18621,11.48219,Residential
+3350,Broad & Lehigh,39.99415,-75.15527,3.26849,Mixed use
+3351,12th & Cambria,39.99655,-75.14991,0.91632,Mixed use
+3352,Broad & Allegheny,40.00143,-75.15256,2.37534,Mixed use
+3353,"Broad & Ontario, Temple Hospital",40.00496,-75.15233,2.48493,Mixed use
+3354,58th & Spruce,39.95628,-75.2387,1.69136,Mixed use
+3356,12th & Normandy,39.89322,-75.17187,2.00959,Leisure & trails
+3357,10th & Packer,39.9104,-75.16588,6.78767,Event venue
+3359,17th & Locust,39.94888,-75.16978,39.87123,Mixed use
+3360,Broad & Reed,39.93304,-75.16822,21.70137,Residential
+3361,"18th & Fernon, Aquinas Center",39.93082,-75.17474,25.56164,Residential
+3362,13th & Locust,39.94816,-75.16226,36.21781,Mixed use
+3363,13th & Spruce,39.94655,-75.16263,29.23836,Mixed use
+3365,"32nd & Baring, Drexel Park",39.96173,-75.18788,15.45753,Residential
+3366,57th & Westminster,39.96693,-75.23359,2.5,Not clustered (few trips)
+3368,23rd & Master,39.97647,-75.17362,4.15342,Residential
+3369,Ridge & Ferry,40.00772,-75.19194,7.29315,Leisure & trails
+3370,Pencoyd Bridge,40.0163,-75.21241,5.40822,Leisure & trails
+3371,9th & Arch,39.9534,-75.1543,18.11918,Mixed use
+3372,24th & Jackson,39.92528,-75.18672,5.41754,Mixed use
+3373,11th & Wood,39.95817,-75.15668,20.0863,Mixed use
+3374,26th & Poplar,39.9728,-75.17971,15.77671,Residential
+3375,"Spring Garden Station, MFL",39.96036,-75.1402,13.43014,Mixed use
+3376,Thompson & Franklin,39.97183,-75.14878,4.86164,Residential
+3378,4th & Arch,39.95238,-75.14728,10.63973,Mixed use
+3381,48th & Baltimore,39.94845,-75.21807,7.48904,Residential
+3382,Walnut & Rittenhouse,39.95038,-75.17309,25.03699,Mixed use
+3383,"3rd & Wildey, Liberty Lands Park",39.96634,-75.14222,11.95616,Residential
+3385,8th & Chestnut,39.94974,-75.15424,12.3514,Workplace & transit hub
+3386,10th & Cuthbert,39.95297,-75.15614,26.98611,Mixed use
+3387,6th & Girard,39.97012,-75.14666,8.9137,Residential
+3388,8th & Brown,39.96634,-75.15097,3.41507,Residential
+3389,Grays Ferry & Pemberton,39.94431,-75.18128,12.35274,Residential
+3390,"52nd St Station, MFL",39.96,-75.2244,3.26712,Residential
+3391,54th & City Ave,39.99667,-75.23482,1.11233,Mixed use
+3392,30th & Reed,39.93633,-75.19447,3.99863,Residential
+3393,2nd & George,39.96727,-75.13999,15.59726,Mixed use
+3394,Broad & Snyder,39.924,-75.16959,10.32877,Mixed use
+3395,12th & Carpenter,39.93866,-75.16351,10.20822,Residential
+3396,21st & Passyunk,39.92327,-75.1821,7.21566,Residential
+3397,21st & Washington,39.93906,-75.17824,19.46853,Residential
+3398,4th & Oregon,39.91551,-75.15474,4.53272,Mixed use
+3399,American & Oxford,39.97502,-75.14006,12.17739,Mixed use
+3400,12th & Walnut,39.949,-75.16081,20.59177,Mixed use
+3403,Wynnefield Station,39.99153,-75.22528,0.74397,Leisure & trails
+3404,57th & Master,39.97347,-75.23491,1.07901,Residential
+3405,Fitzwater & Juniper,39.94167,-75.16502,11.04475,Residential
+3407,American & Berks,39.9785,-75.13911,6.67888,Workplace & transit hub
+3408,2nd & Snyder,39.9216,-75.15,7.61376,Residential
+3409,"7th & Race, Franklin Square",39.95508,-75.15128,7.48649,Workplace & transit hub
+3410,"51st & Regent, Kingsessing Library",39.94201,-75.21838,4.62274,Residential
+3411,57th & Westminster,39.96693,-75.23359,2.33746,Residential
+3412,Cobbs Creek & Florence,39.93771,-75.23373,0.67505,Leisure & trails
+3413,47th & Lancaster,39.97115,-75.21596,1.80606,Event venue
+3414,54th & Chester,39.93922,-75.22347,2.40845,Residential
+3417,Germantown & Huntingdon,39.99146,-75.14808,1.66224,Mixed use
+3418,Broad & Erie,40.00924,-75.15198,2.23429,Mixed use
+3421,Moyamensing & Ritner,39.91972,-75.16408,6.7825,Residential
+3422,JFK Blvd at Schuylkill Yards,39.95619,-75.18647,8.49405,Workplace & transit hub
+3423,"Ridge & Pensdale, Kendrick Recreation Center",40.02826,-75.21106,1.2092,Leisure & trails
+3425,"York-Dauphin Station, MFL",39.9849,-75.13255,6.58491,Residential
+3426,58th & Kingsessing,39.93448,-75.22764,1.3101,Mixed use
+3427,"Aramingo & Huntingdon, Aramingo Square",39.97961,-75.11844,2.27381,Mixed use
+3428,57th & Diamond,39.98707,-75.23722,0.73154,Leisure & trails
+3430,27th & Girard,39.97408,-75.1801,12.43923,Residential
+3431,"63rd St Station, MFL",39.96239,-75.24522,1.61644,Mixed use
+3432,"Manayunk & Conarroe, Fairview Park",40.03055,-75.21983,0.79155,Mixed use
+3434,"Frankford & Columbia, Palmer Park",39.97487,-75.13286,9.5325,Mixed use
+3435,Huntingdon & Collins,39.98451,-75.12348,5.33563,Residential
+3436,Allegheny & Richmond,39.98287,-75.10121,2.80702,Mixed use
+3437,Schuylkill & Wharton,39.93931,-75.20336,5.52116,Mixed use
+3438,"Cedar & Cambria, Cohocksink Recreation Center",39.98421,-75.11304,3.06176,Residential
+3439,"Lehigh & B, Temple Episcopal Hospital",39.99033,-75.12759,2.367,Mixed use
+3440,Almond & Indiana,39.98306,-75.10836,3.36842,Mixed use
+3441,22nd & Hamilton,39.96305,-75.17454,10.40759,Mixed use
+3442,Kensington & F,39.99426,-75.11791,3.21622,Leisure & trails
+3443,Terrace & Hermit,40.02155,-75.21339,0.6044,Leisure & trails
+3444,23rd & Venango,40.00959,-75.16596,1.05882,Mixed use
+3445,Frankford & Crease,39.97235,-75.13426,2.79573,Mixed use
+3446,Overbrook Station,39.9906,-75.249,0.87582,Leisure & trails
+3447,2nd & Market,39.95009,-75.14467,38.27797,Mixed use
+3448,Broad & Christian East,39.93995,-75.16604,6.62457,Residential
+3449,6th & S Washington Sq,39.94628,-75.15138,25.66917,Workplace & transit hub
+3450,53rd & Morse,39.98525,-75.2287,0.46452,Not clustered (few trips)
+3451,FDR Park,39.90505,-75.17585,7.7549,Leisure & trails
+3452,Columbus & Spring Garden,39.95991,-75.13696,20.18182,Mixed use
+3453,60th & Columbia,39.98139,-75.24036,1.20305,Leisure & trails
+3454,4th & Lombard,39.9428,-75.14887,19.07874,Mixed use
+3455,Moyamensing & Bigler,39.91486,-75.17691,1.355,Mixed use
+3459,63rd & Buist,39.92232,-75.22694,1.03261,Not clustered (few trips)
+3460,70th & Elmwood,39.91751,-75.23722,1.26842,Leisure & trails
+3461,"69th & Guyer, James Finnegan Playground",39.91532,-75.23281,0.89947,Not clustered (few trips)
+3462,20th & Sansom,39.95135,-75.17391,36.5,Mixed use
+3463,Germantown & St Paul,40.01944,-75.15584,1.31214,Mixed use
+3464,53rd & Poplar,39.97031,-75.22688,1.33714,Mixed use
+3465,18th & Pike,40.01309,-75.15714,1.32576,Not clustered (few trips)
+3466,19th & Fairmount,39.96731,-75.16902,20.92208,Residential
+3468,Snyder & Dorrance,39.92525,-75.1769,7.25,Residential
+3469,10th & Phillies,39.90763,-75.16648,9.98582,Event venue
+3470,22nd & Spruce,39.94868,-75.1781,36.50794,Mixed use
+3471,65th & Woodland,39.92535,-75.23422,0.97222,Not clustered (few trips)
+3472,Bryn Mawr & City Ave,39.99897,-75.23062,0.96599,Not clustered (few trips)
+3473,23rd & Market,39.95427,-75.17758,50.94326,Workplace & transit hub
+3474,Christian & Hutchinson,39.93904,-75.15881,19.97674,Mixed use
+3475,Lemon Hill West,39.96931,-75.1841,74.25,Event venue
+3476,Lemon Hill East,39.96926,-75.1837,47.06349,Event venue
+3477,17th & Sansom,39.95081,-75.16953,27.7907,Mixed use
+3478,24th & Sansom,39.95197,-75.17943,13.83929,Workplace & transit hub
+3479,Water & Snyder,39.92133,-75.1474,4.26374,Mixed use
+3480,Wissahickon Transportation Center,40.01516,-75.20717,8.53425,Leisure & trails
+3481,Fairmount & Delaware,39.96094,-75.1373,3.30303,Mixed use
+3482,8th & Christian,39.9385,-75.15583,18.6,Residential
+3483,62nd & Woodland,39.92866,-75.22984,1.6,Not clustered (few trips)
+3484,Kelly Drive & Sedgley,39.96931,-75.1841,23.5,Leisure & trails
+3485,13th & Oregon,39.91632,-75.16948,2.83721,Not clustered (few trips)
+3486,3rd & Lehigh,39.99155,-75.13719,3.95652,Not clustered (few trips)
+3487,Huntingdon & Fairhill,39.99071,-75.1416,1.54545,Not clustered (few trips)
+3489,30th Street Station South,39.9546,-75.18243,37.3,Workplace & transit hub
+3493,Wayne Junction,40.02282,-75.15927,2.0,Not clustered (few trips)

@@ -1,0 +1,37 @@
+---
+title: "Conclusions and recommendations"
+subtitle: "What the evidence supports, what it does not, and what Indego should do next"
+---
+
+## Conclusions
+
+1. **Q1. What makes a station busy?** Above all, where it is. Across 304 established stations, distance to City Hall carries most of the random forest's predictive weight, and predicted trips fall steeply between 3 and 4 km from the centre. The second ingredient is the network itself: a station with more neighbours within a ten-minute walk is used more, up to about eight neighbours. Tested on whole blocks of the city it had not seen, the model explains 70% of the variation in log daily trips, with a mean absolute error of 5.2 trips a day, and its ranking of the 26 stations opened in 2026 closely matched their observed use (Spearman 0.91).
+2. **Q2. Do stations fall into types?** Yes, though the boundaries are soft (silhouette 0.19). Residential stations (128) send riders out in the morning, workplace and transit-hub stations (51) send them home in the evening, and mixed-use stations (109) are busy all day. Thirty-two leisure and trail stations along the Schuylkill and in Fairmount Park are used at weekends for longer round trips, and six event-venue stations come alive on stadium and festival evenings.
+3. **Q3. Where should Indego grow, and who would benefit?** Four in ten Philadelphians live within a 600 m walk of a station. Ranked on predicted demand alone, the best unserved sites lie in higher-income neighbourhoods next to the core. Giving need 40% of the weight moves the list to Cobbs Creek, Grays Ferry, Mantua, Carroll Park, Tioga, Kingsessing, Harrowgate, Richmond and Logan, where the median household earns $37,100 and two in five households have no car, while costing about a third of the predicted trips.
+
+The list is a screening tool, not a final plan. The dashboard makes the value judgement explicit: anyone can see how many predicted trips an equity weight costs, and what it buys.
+
+## Limitations
+
+| Limitation | Effect on the results |
+|---|---|
+| **Ridership reflects where stations already are.** The model learns from a network concentrated in the core. | Predictions for outer neighbourhoods are extrapolations; the 2026 stations suggest they are, if anything, optimistic for the first months. |
+| **One station at a time.** The model predicts each station on its own. | It cannot capture the network effect of adding several stations together. |
+| **Distance to City Hall is a proxy.** It stands in for jobs, destinations and tourism that the model does not measure directly. | The model says *where* demand is but not fully *why*. |
+| **Data vintages.** Census figures are five-year averages, SEPTA ridership is a single season, and cell populations are estimated from tract densities. | Small differences between neighbouring cells should not be over-read. |
+| **Dock capacity.** It comes from a single GBFS snapshot, and Indego's feed has no capacity field, so it is approximated by bikes plus open docks. | Unmet demand at full or empty stations is not measured. |
+
+: Limitations and their effects {.striped}
+
+## Recommendations
+
+1. **Grow in clusters.** Because ridership rises with the number of nearby stations, Indego should extend into new neighbourhoods with several stations at once rather than single stations at the edge of the network.
+2. **Make the equity weight explicit.** Use a stated weight for need, such as the 40% tested here, and publish what it costs in predicted trips, so that the trade-off is decided openly.
+3. **Start with the priority neighbourhoods.** The equity-weighted list concentrates in West and Southwest Philadelphia, North Philadelphia and Kensington, where two in five households at the chosen sites have no car.
+4. **Track the 2026 stations.** Re-test the model once the stations opened in 2026 have a full year of trips, and recalibrate its predictions for outer neighbourhoods.
+5. **Add jobs and destinations.** Include employment data (LEHD counts of jobs by block) so that the model can tell why the centre is busy, not only that it is.
+6. **Collect dock availability over time.** Record station status regularly to measure unmet demand at stations that are often full or empty.
+
+## Acknowledgements
+
+Data: Indego (City of Philadelphia and Bicycle Transit Systems), SEPTA, City of Philadelphia Streets Department, U.S. Census Bureau (via Census Reporter), OpenDataPhilly and Azavea (neighbourhoods), © OpenStreetMap contributors (ODbL).

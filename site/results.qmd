@@ -1,0 +1,90 @@
+---
+title: "Maps and priority sites"
+subtitle: "Q2 and Q3: where stations are used, who is served, and where to grow"
+---
+
+## Stations by usage type
+
+Toggle the station types and the income and car-ownership layers. Circles are sized by average daily trips.
+
+::: {#fig-stationmap}
+<iframe src="figures/station_map.html" class="figure-frame" height="600"></iframe>
+
+Indego stations by usage type, sized by average daily trips, with income and car-ownership layers.
+:::
+
+## Linked explorer
+
+Drag across the scatter plot to select stations; the map and the hourly profile update. Click a station type in the legend to highlight it.
+
+::: {#fig-explorer}
+<iframe src="figures/linked_explorer.html" class="figure-frame" height="560"></iframe>
+
+Linked explorer: a selection in the scatter plot filters the map and the hourly profile.
+:::
+
+## Who is within reach today
+
+I estimated each grid cell's population from its tract's density and counted a cell as served if a station is within 600 m along the street network.
+
+| Group | People (approx.) | Within 600 m of a station |
+|---|---|---|
+| All residents | 1.57 million | 40.6% |
+| Residents below the poverty line | 343,000 | 43.2% |
+| Residents of colour | 1.05 million | 37.5% |
+| People in car-free households | 430,000 | 53.9% |
+
+: Share of each group within 600 m of a station along the street network {.striped}
+
+Car-free households are better served than average because so many of them live in the dense core. Residents of colour are slightly less well served than the population as a whole.
+
+## Where to grow
+
+Each cell shows the trips a new station there is predicted to generate. The numbered markers are the priority sites, which blend predicted demand (60%) with need (40%: households without a car and low income), spaced at least 600 m apart. Candidate cells are those more than 600 m from a station along the street network (and more than 400 m in a straight line, so that a river or rail crossing does not count as a gap) with at least 1,000 residents per km²: 1,130 of 2,308 cells.
+
+::: {#fig-expansion}
+<iframe src="figures/expansion_map.html" class="figure-frame" height="620"></iframe>
+
+Predicted trips for a new station in each unserved grid cell, with the twenty priority sites numbered.
+:::
+
+| Rank | Neighbourhood | Predicted trips/day | Distance to nearest station (m) | Households without a car | Median household income | Priority score |
+|---|---|---|---|---|---|---|
+| 1 | Cobbs Creek | 3.1 | 647 | 37% | $36,551 | 0.95 |
+| 2 | Grays Ferry | 2.5 | 825 | 54% | $36,793 | 0.94 |
+| 3 | Mantua | 2.5 | 747 | 43% | $35,768 | 0.94 |
+| 4 | Carroll Park | 2.4 | 651 | 57% | $48,179 | 0.92 |
+| 5 | Allegheny West | 3.1 | 636 | 48% | $55,147 | 0.91 |
+| 6 | Cobbs Creek | 2.3 | 620 | 39% | $37,356 | 0.91 |
+| 7 | Tioga | 2.3 | 644 | 42% | $48,028 | 0.90 |
+| 8 | Harrowgate | 2.2 | 644 | 27% | $22,229 | 0.90 |
+| 9 | Kingsessing | 2.2 | 880 | 36% | $36,538 | 0.90 |
+| 10 | Southwest Schuylkill | 2.3 | 670 | 34% | $39,708 | 0.90 |
+| 11 | Haddington | 2.2 | 758 | 34% | $40,787 | 0.89 |
+| 12 | Harrowgate | 2.9 | 1,422 | 57% | not reported | 0.88 |
+| 13 | Juniata Park | 2.2 | 2,344 | 34% | $44,293 | 0.88 |
+| 14 | Richmond | 2.8 | 752 | 40% | not reported | 0.87 |
+| 15 | Germantown – Penn Knox | 2.5 | 2,004 | 47% | not reported | 0.86 |
+| 16 | Logan | 2.3 | 2,570 | 53% | not reported | 0.85 |
+| 17 | Logan | 2.0 | 711 | 59% | $35,847 | 0.84 |
+| 18 | Richmond | 2.3 | 1,059 | 32% | $58,417 | 0.84 |
+| 19 | Carroll Park | 2.0 | 708 | 37% | $24,120 | 0.84 |
+| 20 | Stanton | 2.0 | 770 | 39% | $33,970 | 0.83 |
+
+: The twenty priority sites (demand 60%, need 40%) {.striped}
+
+"Not reported" marks tracts where the ACS suppresses median income; those cells take the citywide median in the need score. Most of the sites extend the network outward from its present edge, with a median distance of 750 m to the nearest station. The model expects 2–3 trips a day at each, against a median of 10.4 at existing stations, and the stations opened in 2026 suggest that this is, if anything, optimistic for outer neighbourhoods in their first months.
+
+## What the equity weight changes
+
+| | Demand only | Demand 60% + need 40% |
+|---|---|---|
+| Predicted trips per day, all 20 sites | 70.9 | 48.1 |
+| Median household income | $96,806 | $37,075 |
+| Households without a car (median) | 16.9% | 39.7% |
+| Residents of colour (median) | 40.7% | 94.0% |
+| Residents below poverty (median) | 10.0% | 27.7% |
+
+: What the equity weight changes across the twenty sites {.striped}
+
+Only 4 of the 20 sites are the same in both lists (in Cobbs Creek, Allegheny West, Harrowgate and Richmond). Ranked on demand alone, the list is led by Grays Ferry, Girard Estates, Fishtown, the Stadium District and Packer Park, higher-income neighbourhoods next to the core, and continues into East Falls, Roxborough and Mount Airy. Adding the need weight moves the list to West and Southwest Philadelphia, North Philadelphia and Kensington, and costs about a third of the predicted trips. The [dashboard](dashboard.qmd) lets you set that trade-off yourself.

@@ -1,0 +1,16 @@
+---
+title: "Dashboard"
+subtitle: "Set the equity weight and spacing yourself"
+---
+
+Adjust how much equity counts, how many stations to add and how far apart they must be, and see how the recommended sites change.
+
+::: {#fig-dashboard}
+<iframe src="dashboard-app/app.html" class="figure-frame" height="900"></iframe>
+
+Panel dashboard, running in the browser: recommended sites update as the weights change.
+:::
+
+If the dashboard does not load above, open it directly: [launch the dashboard](dashboard-app/app.html).
+
+The dashboard is written with Panel (`dashboard/app.py`) and converted to run in the browser with Pyodide, so it needs no server. It may take a few seconds to load the first time.

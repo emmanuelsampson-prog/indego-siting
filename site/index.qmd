@@ -1,0 +1,52 @@
+---
+title: "Where Should Indego Grow?"
+subtitle: "An equity-aware siting analysis for Philadelphia's bike-share system"
+author: "Emmanuel Amissah Sampson"
+date: "4 December 2026"
+toc: false
+---
+
+::: {.kpis}
+::: {.kpi}
+[40.6%]{.v}
+
+[Philadelphians within a 600 m street walk of a station]{.l}
+:::
+::: {.kpi}
+[R² 0.70]{.v}
+
+[Random forest on held-out 2 km blocks, against 0.62 for a ridge baseline]{.l}
+:::
+::: {.kpi}
+[0.91]{.v}
+
+[Rank correlation with 26 stations opened in 2026, never seen by the model]{.l}
+:::
+::: {.kpi}
+[4 of 20]{.v}
+
+[Priority sites that survive when need is given 40% of the weight]{.l}
+:::
+:::
+
+This project asks where new Indego stations would be used most, and whether those places would also serve the households with the fewest transport options. It draws on 2.88 million trips from October 2024 to September 2026, SEPTA ridership for every bus, trolley, subway and Regional Rail stop, the City's bike network, the 2024 American Community Survey and the OpenStreetMap street network, all collected in code.
+
+## Short answers
+
+- **Q1. What makes a station busy?** Above all, where it is. A random forest tested on held-out parts of the city explains 70% of the variation in log daily trips at 304 established stations (mean absolute error 5.2 trips a day). Distance to City Hall carries most of the weight, followed by the number of stations within a ten-minute walk. [Read more →](analysis.qmd#model)
+- **Q2. Do stations fall into types?** Yes, five: residential, mixed-use, workplace and transit-hub, leisure and trail, and event-venue stations, each with its own daily rhythm, although many stations sit between types. [Read more →](analysis.qmd#types)
+- **Q3. Where should Indego grow, and who would benefit?** Ranked on demand alone, the best unserved sites lie in affluent neighbourhoods beside the core. Weighting need at 40% replaces 16 of the 20 sites, lowers the median household income at the chosen sites from $96,800 to $37,100 and raises the share of households without a car from 17% to 40%, at a cost of about a third of the predicted trips. [Read more →](results.qmd#where-to-grow)
+
+![Indego stations sized by average daily trips, over median household income.](figures/station_map_static.png){#fig-home width=70%}
+
+## How the site is organised
+
+| Page | What it covers |
+|---|---|
+| [Introduction](introduction.qmd) | The problem, the aim, the goals and the three research questions |
+| [Data collection and cleaning](data.qmd) | Every source, how it was collected through scraping and APIs, and how the trips were cleaned |
+| [Network, clustering and model](analysis.qmd) | Street-network access, the station types and the ridership model with spatial cross-validation |
+| [Maps and priority sites](results.qmd) | Interactive maps of stations and of where to grow, and the equity trade-off |
+| [Dashboard](dashboard.qmd) | A Panel dashboard for setting the equity weight and spacing yourself |
+| [Conclusions and recommendations](conclusion.qmd) | Conclusions, limitations and recommendations |
+| [Code, reports and references](resources.qmd) | Notebooks, data, the written reports and the slides |

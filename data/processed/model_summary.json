@@ -1,0 +1,37 @@
+{
+  "cv_results": [
+    {
+      "model": "Ridge regression (baseline)",
+      "R2 (log scale)": 0.622,
+      "MAE (trips/day)": 6.284
+    },
+    {
+      "model": "Random forest",
+      "R2 (log scale)": 0.704,
+      "MAE (trips/day)": 5.22
+    }
+  ],
+  "n_training_stations": 304,
+  "top_features": [
+    "dist_city_hall_km",
+    "stations_800m",
+    "pct_poverty"
+  ],
+  "new_station_check": {
+    "n_new_stations": 26,
+    "MAE_trips_day": 4.491051326647224,
+    "spearman": 0.9056410256410257,
+    "median_observed_adj": 7.9577966299980485,
+    "median_predicted": 14.548300210564596
+  },
+  "n_candidate_cells": 1130,
+  "overlap_with_demand_only": 4,
+  "settings": {
+    "UNSERVED_M": 600,
+    "MIN_STRAIGHT_M": 400,
+    "MIN_POP_DENSITY": 1000,
+    "W_DEMAND": 0.6,
+    "N_SITES": 20,
+    "MIN_SPACING_M": 600
+  }
+}

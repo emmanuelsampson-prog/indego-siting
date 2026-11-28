@@ -1,0 +1,44 @@
+---
+title: "Introduction"
+subtitle: "The problem, the aim and the three research questions"
+---
+
+## The problem
+
+Bike share works best as a network. A station is useful only if there is another station near where the rider is going, so the first stations in any city cluster in the densest districts and the system grows outward from there. Indego, launched by the City of Philadelphia in 2015, followed that pattern. It now runs about 325 stations with roughly 5,500 docks, yet the network still thins out a few kilometres from City Hall. The whole of the Northeast, the Northwest from Mount Airy to Chestnut Hill and the Southwest around Eastwick and the airport lie outside it, and I estimate that only four in ten Philadelphians live within a 600 m street walk of a station.
+
+Where the next stations should go is therefore both a technical question and a question of fairness. A planner who simply follows predicted demand will keep adding stations to the places that already ride most, which in Philadelphia are mostly higher-income neighbourhoods close to the centre. A planner who follows need alone may place stations where they are rarely used.
+
+## Aim, goals and research questions
+
+**Aim.** To make the trade-off between predicted demand and need explicit and measurable, so that Indego's expansion can be planned with both in view.
+
+**Goals.** I set out to:
+
+1. collect every dataset in code, from scraping and public APIs, so that the analysis can be rerun and updated;
+2. measure each station's and each part of the city's access along the street network rather than in straight lines;
+3. group stations into types of use, and model ridership in a way that is tested on parts of the city the model has not seen;
+4. rank unserved parts of the city by predicted demand and by need, and show what an equity weight changes; and
+5. publish the results as interactive maps, linked charts and a dashboard that let others set the trade-off themselves.
+
+::: {.rq}
+**Q1.** Which characteristics of a station's surroundings explain its ridership?
+
+**Q2.** Do stations fall into distinct types of use, such as commuter, leisure and residential stations?
+
+**Q3.** Which unserved parts of the city would generate the most trips, and are those places also low-income or low in car ownership?
+:::
+
+## Approach at a glance
+
+| Step | What I did | Tools |
+|---|---|---|
+| Collect | Indego trip files (eight quarters, 2.89 million trips), GBFS, Census ACS, SEPTA ridership and City bike lanes, all in code | requests, BeautifulSoup, ArcGIS REST |
+| Network | Measured walking and riding access along the street network for 339 stations and 2,308 grid cells | OSMnx, NetworkX |
+| Cluster | Grouped 326 stations by hourly and weekday usage | scikit-learn (k-means) |
+| Model | Predicted daily trips with spatial cross-validation | scikit-learn (random forest) |
+| Share | Interactive maps, linked charts and a dashboard | Folium, Altair, Panel |
+
+: The analysis in five steps {.striped}
+
+The analysis runs in six notebooks, listed on the [last page](resources.qmd).

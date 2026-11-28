@@ -1,0 +1,51 @@
+---
+title: "Code, reports and references"
+subtitle: "Everything needed to check or rerun the work"
+---
+
+## Repository
+
+All code, notebooks, processed data and documents are in the public repository [emmanuelsampson-prog/indego-siting](https://github.com/emmanuelsampson-prog/indego-siting).
+
+| Folder | Contents |
+|---|---|
+| `notebooks/` | Six notebooks, run in order, with their outputs |
+| `dashboard/` | The Panel dashboard (`app.py`) and the data it reads |
+| `data/processed/` | Cleaned and derived data: stations, grid cells, network features, clusters, model results and priority sites |
+| `site/` | Source of this website (Quarto) |
+| `reports/` | The submission report, the full report and the slides (PDF and Word) |
+| `docs/` | The rendered website |
+
+Raw downloads (`data/raw/`) and the full trip file are not stored in the repository; notebook 01 collects them again.
+
+## Notebooks
+
+| Notebook | What it does |
+|---|---|
+| [`01_data_collection.ipynb`](https://github.com/emmanuelsampson-prog/indego-siting/blob/main/notebooks/01_data_collection.ipynb) | Scrapes Indego's data pages for the quarterly trip files; reads the GBFS feed, the Census (via Census Reporter), SEPTA ridership and City bike lanes through their APIs; downloads the OpenStreetMap bike network |
+| [`02_cleaning_eda.ipynb`](https://github.com/emmanuelsampson-prog/indego-siting/blob/main/notebooks/02_cleaning_eda.ipynb) | Cleans 2.89 million trips and builds station metrics, usage profiles and exploratory figures |
+| [`03_network_features.ipynb`](https://github.com/emmanuelsampson-prog/indego-siting/blob/main/notebooks/03_network_features.ipynb) | Builds the 400 m grid and measures network distance, 800 m walk reach, transit boardings and centrality with OSMnx |
+| [`04_clustering.ipynb`](https://github.com/emmanuelsampson-prog/indego-siting/blob/main/notebooks/04_clustering.ipynb) | Groups stations into usage types with k-means |
+| [`05_ridership_model.ipynb`](https://github.com/emmanuelsampson-prog/indego-siting/blob/main/notebooks/05_ridership_model.ipynb) | Random forest with spatial cross-validation, the test on 2026 stations, and the priority sites |
+| [`06_visualizations.ipynb`](https://github.com/emmanuelsampson-prog/indego-siting/blob/main/notebooks/06_visualizations.ipynb) | Interactive Folium maps and linked Altair charts for this site |
+
+To run the dashboard locally: `panel serve dashboard/app.py --show`.
+
+## Reports and slides
+
+- [Submission report (PDF)](reports/Indego_Submission_Report.pdf)
+- [Full report (PDF)](reports/Indego_Full_Report.pdf)
+- [Presentation slides (PDF)](reports/Indego_Slides_15.pdf)
+
+## Data sources
+
+1. Indego. Trip data and station table. <https://www.rideindego.com/about/data/>; GBFS feed, <https://gbfs.bcycle.com/bcycle_indego/gbfs.json>
+2. SEPTA. Ridership statistics (bus and trolley stops, Regional Rail, Market-Frankford and Broad Street Lines). OpenDataPhilly. <https://opendataphilly.org/datasets/septa-ridership-statistics>
+3. City of Philadelphia Streets Department. Bike Network. OpenDataPhilly. <https://opendataphilly.org/datasets/bike-network>
+4. U.S. Census Bureau. American Community Survey 2024 5-year estimates, via Census Reporter (<https://censusreporter.org>), and 2024 TIGER/Line cartographic boundaries.
+5. OpenStreetMap contributors. Street and bike network (ODbL), via the Overpass API. <https://www.openstreetmap.org/copyright>
+6. Azavea and OpenDataPhilly. Philadelphia neighbourhoods. <https://github.com/opendataphilly/open-geo-data>
+
+## Software
+
+Python with pandas, GeoPandas, OSMnx, NetworkX, scikit-learn, Folium, Altair and Panel; the website is built with Quarto.

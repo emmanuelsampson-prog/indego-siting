@@ -1,0 +1,71 @@
+project:
+  type: website
+  output-dir: ../docs
+  resources:
+    - figures/
+    - dashboard-app/
+    - reports/
+
+website:
+  title: "Where Should Indego Grow?"
+  site-url: "https://emmanuelsampson-prog.github.io/indego-siting/"
+  repo-url: "https://github.com/emmanuelsampson-prog/indego-siting"
+  repo-actions: [source]
+  page-navigation: true
+  back-to-top-navigation: true
+  sidebar:
+    logo: "figures/logo.jpg"
+    pinned: true
+    align: center
+    style: "docked"
+    search: true
+    collapse-level: 2
+    tools:
+      - icon: globe
+        href: https://emmanuelsampson-prog.github.io/
+        text: "My website"
+      - icon: github
+        href: https://github.com/emmanuelsampson-prog/indego-siting
+        text: "View on GitHub"
+      - icon: envelope
+        href: "mailto:sampsone@upenn.edu"
+        text: "Contact me"
+    contents:
+      - href: index.qmd
+        text: Home
+      - href: introduction.qmd
+        text: Introduction
+      - section: Methodology
+        contents:
+          - href: data.qmd
+            text: Data collection and cleaning
+          - href: analysis.qmd
+            text: Network, clustering and model
+      - section: Results
+        contents:
+          - href: results.qmd
+            text: Maps and priority sites
+          - href: dashboard.qmd
+            text: Dashboard
+      - href: conclusion.qmd
+        text: Conclusions and recommendations
+      - href: resources.qmd
+        text: Code, reports and references
+  page-footer:
+    left: "© 2026 Emmanuel Amissah Sampson · MUSA 5500 Geospatial Data Science in Python · Stuart Weitzman School of Design, University of Pennsylvania"
+    right: "Built with [Quarto](https://quarto.org/)"
+
+format:
+  html:
+    theme: [cosmo, site.scss]
+    css: styles.css
+    toc: true
+    toc-title: "On this page"
+    toc-depth: 2
+    fig-align: center
+    code-copy: true
+    code-overflow: wrap
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">

@@ -1,0 +1,9 @@
+# large raw downloads (re-create with notebook 01)
+data/raw/
+data/processed/indego_trips.parquet
+cache/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+.quarto/
+site/figures/_export_*.html
