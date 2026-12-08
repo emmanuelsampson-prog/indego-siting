@@ -31,6 +31,16 @@
     ]
   },
   {
+    "objectID": "introduction.html#what-earlier-studies-found",
+    "href": "introduction.html#what-earlier-studies-found",
+    "title": "Introduction",
+    "section": "What earlier studies found",
+    "text": "What earlier studies found\nStudies of bike-share siting have followed two (2) broad paths. The first treats siting as an optimisation problem: García-Palomares, Gutiérrez and Latorre (2012) estimated demand in central Madrid from the residents and jobs at each building entrance, and used location-allocation models to place a given number of stations. The second explains the ridership of existing stations from their surroundings. Rixey (2013), studying three US systems, found that ridership depends not only on the demographics and built environment around a station but also on its links to the rest of the network, which he called station network effects. Again, Faghih-Imani et al. (2014) showed for Montreal’s BIXI system that weather, time of day, cycling infrastructure and land use all shape the arrivals and departures at each station, and drew from this recommendations on station size and location.\nEquity is a more recent concern. Ursaki and Aultman-Hall (2015) compared census block groups inside and outside a 500 m buffer around stations in seven US cities, and found significant differences in access by race and income in five (5) of them: Boston, Chicago, Denver, Seattle and New York. Against this backdrop, a model that learns only from where stations already are risks reproducing that pattern. There is also a methodological caution: Roberts et al. (2017) show that ordinary cross-validation overstates the accuracy of models fitted to spatially clustered data, and recommend holding out whole blocks of space instead.\nThis project draws on both paths. As such, I predict demand from the surroundings of existing stations, including the number of stations within a ten-minute walk, test the model on blocks of the city it has not seen, and then weigh that demand against need, so that the trade-off which Ursaki and Aultman-Hall (2015) describe is made explicit rather than left to chance.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
     "objectID": "introduction.html#aim-goals-and-research-questions",
     "href": "introduction.html#aim-goals-and-research-questions",
     "title": "Introduction",
@@ -46,6 +56,16 @@
     "title": "Introduction",
     "section": "Approach at a glance",
     "text": "Approach at a glance\n\nThe analysis in five steps\n\n\n\n\n\n\n\nStep\nWhat I did\nTools\n\n\n\n\nCollect\nIndego trip files (eight quarters, 2.89 million trips), GBFS, Census ACS, SEPTA ridership and City bike lanes, all in code\nrequests, BeautifulSoup, ArcGIS REST\n\n\nNetwork\nMeasured walking and riding access along the street network for 339 stations and 2,308 grid cells\nOSMnx, NetworkX\n\n\nCluster\nGrouped 326 stations by hourly and weekday usage\nscikit-learn (k-means)\n\n\nModel\nPredicted daily trips with spatial cross-validation\nscikit-learn (random forest)\n\n\nShare\nInteractive maps, linked charts and a dashboard\nFolium, Altair, Panel\n\n\n\nThe analysis runs in six notebooks, listed on the last page.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "introduction.html#references",
+    "href": "introduction.html#references",
+    "title": "Introduction",
+    "section": "References",
+    "text": "References\nFaghih-Imani, A., Eluru, N., El-Geneidy, A. M., Rabbat, M. and Haq, U. (2014) ‘How land-use and urban form impact bicycle flows: evidence from the bicycle-sharing system (BIXI) in Montreal’, Journal of Transport Geography, 41, pp. 306–314. https://doi.org/10.1016/j.jtrangeo.2014.01.013\nGarcía-Palomares, J. C., Gutiérrez, J. and Latorre, M. (2012) ‘Optimizing the location of stations in bike-sharing programs: a GIS approach’, Applied Geography, 35(1–2), pp. 235–246.\nRixey, R. (2013) ‘Station-level forecasting of bikesharing ridership: station network effects in three U.S. systems’, Transportation Research Record, 2387, pp. 46–55.\nRoberts, D. R., Bahn, V., Ciuti, S. et al. (2017) ‘Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure’, Ecography, 40(8), pp. 913–929.\nUrsaki, J. and Aultman-Hall, L. (2015) Quantifying the equity of bikeshare access in U.S. cities. TRC Report 15-011. Burlington: University of Vermont Transportation Research Center.",
     "crumbs": [
       "Introduction"
     ]
@@ -75,7 +95,7 @@
     "href": "index.html#how-the-site-is-organised",
     "title": "Where Should Indego Grow?",
     "section": "How the site is organised",
-    "text": "How the site is organised\n\n\n\nPage\nWhat it covers\n\n\n\n\nIntroduction\nThe problem, the aim, the goals and the three research questions\n\n\nData collection and cleaning\nEvery source, how it was collected through scraping and APIs, and how the trips were cleaned\n\n\nNetwork, clustering and model\nStreet-network access, the station types and the ridership model with spatial cross-validation\n\n\nMaps and priority sites\nInteractive maps of stations and of where to grow, and the equity trade-off\n\n\nDashboard\nA Panel dashboard for setting the equity weight and spacing yourself\n\n\nConclusions and recommendations\nConclusions, limitations and recommendations\n\n\nCode and references\nNotebooks, data, software and sources",
+    "text": "How the site is organised\n\n\n\nPage\nWhat it covers\n\n\n\n\nIntroduction\nThe problem, earlier studies, the aim, the goals and the three research questions\n\n\nData collection and cleaning\nEvery source, how it was collected through scraping and APIs, and how the trips were cleaned\n\n\nNetwork, clustering and model\nStreet-network access, the station types and the ridership model with spatial cross-validation\n\n\nMaps and priority sites\nInteractive maps of stations and of where to grow, and the equity trade-off\n\n\nDashboard\nA Panel dashboard for setting the equity weight and spacing yourself\n\n\nConclusions and recommendations\nConclusions, limitations and recommendations\n\n\nCode and references\nNotebooks, data, software and sources",
     "crumbs": [
       "Home"
     ]
@@ -197,7 +217,7 @@
     "section": "",
     "text": "All code, notebooks and processed data are in the public repository emmanuelsampson-prog/indego-siting.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nSix notebooks, run in order, with their outputs\n\n\ndashboard/\nThe Panel dashboard (app.py) and the data it reads\n\n\ndata/processed/\nCleaned and derived data: stations, grid cells, network features, clusters, model results and priority sites\n\n\nsite/\nSource of this website (Quarto)\n\n\ndocs/\nThe rendered website\n\n\n\nRaw downloads (data/raw/) and the full trip file are not stored in the repository; notebook 01 collects them again.",
     "crumbs": [
-      "Code, reports and references"
+      "Code and references"
     ]
   },
   {
@@ -207,7 +227,7 @@
     "section": "",
     "text": "All code, notebooks and processed data are in the public repository emmanuelsampson-prog/indego-siting.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nSix notebooks, run in order, with their outputs\n\n\ndashboard/\nThe Panel dashboard (app.py) and the data it reads\n\n\ndata/processed/\nCleaned and derived data: stations, grid cells, network features, clusters, model results and priority sites\n\n\nsite/\nSource of this website (Quarto)\n\n\ndocs/\nThe rendered website\n\n\n\nRaw downloads (data/raw/) and the full trip file are not stored in the repository; notebook 01 collects them again.",
     "crumbs": [
-      "Code, reports and references"
+      "Code and references"
     ]
   },
   {
@@ -217,7 +237,17 @@
     "section": "Notebooks",
     "text": "Notebooks\n\n\n\nNotebook\nWhat it does\n\n\n\n\n01_data_collection.ipynb\nScrapes Indego’s data pages for the quarterly trip files; reads the GBFS feed, the Census (via Census Reporter), SEPTA ridership and City bike lanes through their APIs; downloads the OpenStreetMap bike network\n\n\n02_cleaning_eda.ipynb\nCleans 2.89 million trips and builds station metrics, usage profiles and exploratory figures\n\n\n03_network_features.ipynb\nBuilds the 400 m grid and measures network distance, 800 m walk reach, transit boardings and centrality with OSMnx\n\n\n04_clustering.ipynb\nGroups stations into usage types with k-means\n\n\n05_ridership_model.ipynb\nRandom forest with spatial cross-validation, the test on 2026 stations, and the priority sites\n\n\n06_visualizations.ipynb\nInteractive Folium maps and linked Altair charts for this site\n\n\n\nTo run the dashboard locally: panel serve dashboard/app.py --show.",
     "crumbs": [
-      "Code, reports and references"
+      "Code and references"
+    ]
+  },
+  {
+    "objectID": "resources.html#literature",
+    "href": "resources.html#literature",
+    "title": "Code and references",
+    "section": "Literature",
+    "text": "Literature\nFaghih-Imani, A., Eluru, N., El-Geneidy, A. M., Rabbat, M. and Haq, U. (2014) ‘How land-use and urban form impact bicycle flows: evidence from the bicycle-sharing system (BIXI) in Montreal’, Journal of Transport Geography, 41, pp. 306–314. https://doi.org/10.1016/j.jtrangeo.2014.01.013\nGarcía-Palomares, J. C., Gutiérrez, J. and Latorre, M. (2012) ‘Optimizing the location of stations in bike-sharing programs: a GIS approach’, Applied Geography, 35(1–2), pp. 235–246.\nRixey, R. (2013) ‘Station-level forecasting of bikesharing ridership: station network effects in three U.S. systems’, Transportation Research Record, 2387, pp. 46–55.\nRoberts, D. R., Bahn, V., Ciuti, S. et al. (2017) ‘Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure’, Ecography, 40(8), pp. 913–929.\nUrsaki, J. and Aultman-Hall, L. (2015) Quantifying the equity of bikeshare access in U.S. cities. TRC Report 15-011. Burlington: University of Vermont Transportation Research Center.",
+    "crumbs": [
+      "Code and references"
     ]
   },
   {
@@ -227,7 +257,7 @@
     "section": "Data sources",
     "text": "Data sources\n\nIndego. Trip data and station table. https://www.rideindego.com/about/data/; GBFS feed, https://gbfs.bcycle.com/bcycle_indego/gbfs.json\nSEPTA. Ridership statistics (bus and trolley stops, Regional Rail, Market-Frankford and Broad Street Lines). OpenDataPhilly. https://opendataphilly.org/datasets/septa-ridership-statistics\nCity of Philadelphia Streets Department. Bike Network. OpenDataPhilly. https://opendataphilly.org/datasets/bike-network\nU.S. Census Bureau. American Community Survey 2024 5-year estimates, via Census Reporter (https://censusreporter.org), and 2024 TIGER/Line cartographic boundaries.\nOpenStreetMap contributors. Street and bike network (ODbL), via the Overpass API. https://www.openstreetmap.org/copyright\nAzavea and OpenDataPhilly. Philadelphia neighbourhoods. https://github.com/opendataphilly/open-geo-data",
     "crumbs": [
-      "Code, reports and references"
+      "Code and references"
     ]
   },
   {
@@ -237,7 +267,7 @@
     "section": "Software",
     "text": "Software\nPython with pandas, GeoPandas, OSMnx, NetworkX, scikit-learn, Folium, Altair and Panel; the website is built with Quarto.",
     "crumbs": [
-      "Code, reports and references"
+      "Code and references"
     ]
   },
   {

@@ -101,7 +101,7 @@ station_map()
 
 | Page | What it covers |
 |---|---|
-| [Introduction](introduction.qmd) | The problem, the aim, the goals and the three research questions |
+| [Introduction](introduction.qmd) | The problem, earlier studies, the aim, the goals and the three research questions |
 | [Data collection and cleaning](data.qmd) | Every source, how it was collected through scraping and APIs, and how the trips were cleaned |
 | [Network, clustering and model](analysis.qmd) | Street-network access, the station types and the ridership model with spatial cross-validation |
 | [Maps and priority sites](results.qmd) | Interactive maps of stations and of where to grow, and the equity trade-off |

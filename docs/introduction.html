@@ -39,7 +39,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-602e9109ff13573c085dd28719e723ec.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d11aa0d426bfcce52a8fa7fb3c26c744.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -194,8 +194,10 @@ ul.task-list li input[type="checkbox"] {
    
   <ul class="collapse">
   <li><a href="#the-problem" id="toc-the-problem" class="nav-link active" data-scroll-target="#the-problem">The problem</a></li>
+  <li><a href="#what-earlier-studies-found" id="toc-what-earlier-studies-found" class="nav-link" data-scroll-target="#what-earlier-studies-found">What earlier studies found</a></li>
   <li><a href="#aim-goals-and-research-questions" id="toc-aim-goals-and-research-questions" class="nav-link" data-scroll-target="#aim-goals-and-research-questions">Aim, goals and research questions</a></li>
   <li><a href="#approach-at-a-glance" id="toc-approach-at-a-glance" class="nav-link" data-scroll-target="#approach-at-a-glance">Approach at a glance</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/emmanuelsampson-prog/indego-siting/blob/main/introduction.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
@@ -205,7 +207,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Introduction</h1>
-<p class="subtitle lead">The problem, the aim and the three research questions</p>
+<p class="subtitle lead">The problem, earlier studies, the aim and the three research questions</p>
 </div>
 
 
@@ -226,6 +228,12 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="the-problem">The problem</h2>
 <p>Bike share works best as a network. A station is useful only if there is another station near where the rider is going, so the first stations in any city cluster in the densest districts and the system grows outward from there. Indego, launched by the City of Philadelphia in 2015, followed that pattern. It now runs about 325 stations with roughly 5,500 docks, yet the network still thins out a few kilometres from City Hall. The whole of the Northeast, the Northwest from Mount Airy to Chestnut Hill and the Southwest around Eastwick and the airport lie outside it, and I estimate that only four in ten Philadelphians live within a 600 m street walk of a station.</p>
 <p>Where the next stations should go is therefore both a technical question and a question of fairness. A planner who simply follows predicted demand will keep adding stations to the places that already ride most, which in Philadelphia are mostly higher-income neighbourhoods close to the centre. A planner who follows need alone may place stations where they are rarely used.</p>
+</section>
+<section id="what-earlier-studies-found" class="level2">
+<h2 class="anchored" data-anchor-id="what-earlier-studies-found">What earlier studies found</h2>
+<p>Studies of bike-share siting have followed two (2) broad paths. The first treats siting as an optimisation problem: García-Palomares, Gutiérrez and Latorre (2012) estimated demand in central Madrid from the residents and jobs at each building entrance, and used location-allocation models to place a given number of stations. The second explains the ridership of existing stations from their surroundings. Rixey (2013), studying three US systems, found that ridership depends not only on the demographics and built environment around a station but also on its links to the rest of the network, which he called station network effects. Again, Faghih-Imani et al.&nbsp;(2014) showed for Montreal’s BIXI system that weather, time of day, cycling infrastructure and land use all shape the arrivals and departures at each station, and drew from this recommendations on station size and location.</p>
+<p>Equity is a more recent concern. Ursaki and Aultman-Hall (2015) compared census block groups inside and outside a 500 m buffer around stations in seven US cities, and found significant differences in access by race and income in five (5) of them: Boston, Chicago, Denver, Seattle and New York. Against this backdrop, a model that learns only from where stations already are risks reproducing that pattern. There is also a methodological caution: Roberts et al.&nbsp;(2017) show that ordinary cross-validation overstates the accuracy of models fitted to spatially clustered data, and recommend holding out whole blocks of space instead.</p>
+<p>This project draws on both paths. As such, I predict demand from the surroundings of existing stations, including the number of stations within a ten-minute walk, test the model on blocks of the city it has not seen, and then weigh that demand against need, so that the trade-off which Ursaki and Aultman-Hall (2015) describe is made explicit rather than left to chance.</p>
 </section>
 <section id="aim-goals-and-research-questions" class="level2">
 <h2 class="anchored" data-anchor-id="aim-goals-and-research-questions">Aim, goals and research questions</h2>
@@ -289,6 +297,14 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>The analysis runs in six notebooks, listed on the <a href="./resources.html">last page</a>.</p>
+</section>
+<section id="references" class="level2 references">
+<h2 class="references anchored" data-anchor-id="references">References</h2>
+<p>Faghih-Imani, A., Eluru, N., El-Geneidy, A. M., Rabbat, M. and Haq, U. (2014) ‘How land-use and urban form impact bicycle flows: evidence from the bicycle-sharing system (BIXI) in Montreal’, <em>Journal of Transport Geography</em>, 41, pp.&nbsp;306–314. <a href="https://doi.org/10.1016/j.jtrangeo.2014.01.013" class="uri">https://doi.org/10.1016/j.jtrangeo.2014.01.013</a></p>
+<p>García-Palomares, J. C., Gutiérrez, J. and Latorre, M. (2012) ‘Optimizing the location of stations in bike-sharing programs: a GIS approach’, <em>Applied Geography</em>, 35(1–2), pp.&nbsp;235–246.</p>
+<p>Rixey, R. (2013) ‘Station-level forecasting of bikesharing ridership: station network effects in three U.S. systems’, <em>Transportation Research Record</em>, 2387, pp.&nbsp;46–55.</p>
+<p>Roberts, D. R., Bahn, V., Ciuti, S. et al.&nbsp;(2017) ‘Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure’, <em>Ecography</em>, 40(8), pp.&nbsp;913–929.</p>
+<p>Ursaki, J. and Aultman-Hall, L. (2015) <em>Quantifying the equity of bikeshare access in U.S. cities</em>. TRC Report 15-011. Burlington: University of Vermont Transportation Research Center.</p>
 
 
 </section>

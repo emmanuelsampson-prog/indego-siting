@@ -30,6 +30,18 @@ Raw downloads (`data/raw/`) and the full trip file are not stored in the reposit
 
 To run the dashboard locally: `panel serve dashboard/app.py --show`.
 
+## Literature {.references}
+
+Faghih-Imani, A., Eluru, N., El-Geneidy, A. M., Rabbat, M. and Haq, U. (2014) 'How land-use and urban form impact bicycle flows: evidence from the bicycle-sharing system (BIXI) in Montreal', *Journal of Transport Geography*, 41, pp. 306–314. <https://doi.org/10.1016/j.jtrangeo.2014.01.013>
+
+García-Palomares, J. C., Gutiérrez, J. and Latorre, M. (2012) 'Optimizing the location of stations in bike-sharing programs: a GIS approach', *Applied Geography*, 35(1–2), pp. 235–246.
+
+Rixey, R. (2013) 'Station-level forecasting of bikesharing ridership: station network effects in three U.S. systems', *Transportation Research Record*, 2387, pp. 46–55.
+
+Roberts, D. R., Bahn, V., Ciuti, S. et al. (2017) 'Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure', *Ecography*, 40(8), pp. 913–929.
+
+Ursaki, J. and Aultman-Hall, L. (2015) *Quantifying the equity of bikeshare access in U.S. cities*. TRC Report 15-011. Burlington: University of Vermont Transportation Research Center.
+
 ## Data sources
 
 1. Indego. Trip data and station table. <https://www.rideindego.com/about/data/>; GBFS feed, <https://gbfs.bcycle.com/bcycle_indego/gbfs.json>
