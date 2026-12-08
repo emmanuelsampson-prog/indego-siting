@@ -75,7 +75,7 @@
     "href": "index.html#how-the-site-is-organised",
     "title": "Where Should Indego Grow?",
     "section": "How the site is organised",
-    "text": "How the site is organised\n\n\n\nPage\nWhat it covers\n\n\n\n\nIntroduction\nThe problem, the aim, the goals and the three research questions\n\n\nData collection and cleaning\nEvery source, how it was collected through scraping and APIs, and how the trips were cleaned\n\n\nNetwork, clustering and model\nStreet-network access, the station types and the ridership model with spatial cross-validation\n\n\nMaps and priority sites\nInteractive maps of stations and of where to grow, and the equity trade-off\n\n\nDashboard\nA Panel dashboard for setting the equity weight and spacing yourself\n\n\nConclusions and recommendations\nConclusions, limitations and recommendations\n\n\nCode, reports and references\nNotebooks, data, the written reports and the slides",
+    "text": "How the site is organised\n\n\n\nPage\nWhat it covers\n\n\n\n\nIntroduction\nThe problem, the aim, the goals and the three research questions\n\n\nData collection and cleaning\nEvery source, how it was collected through scraping and APIs, and how the trips were cleaned\n\n\nNetwork, clustering and model\nStreet-network access, the station types and the ridership model with spatial cross-validation\n\n\nMaps and priority sites\nInteractive maps of stations and of where to grow, and the equity trade-off\n\n\nDashboard\nA Panel dashboard for setting the equity weight and spacing yourself\n\n\nConclusions and recommendations\nConclusions, limitations and recommendations\n\n\nCode and references\nNotebooks, data, software and sources",
     "crumbs": [
       "Home"
     ]
@@ -193,9 +193,9 @@
   {
     "objectID": "resources.html",
     "href": "resources.html",
-    "title": "Code, reports and references",
+    "title": "Code and references",
     "section": "",
-    "text": "All code, notebooks, processed data and documents are in the public repository emmanuelsampson-prog/indego-siting.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nSix notebooks, run in order, with their outputs\n\n\ndashboard/\nThe Panel dashboard (app.py) and the data it reads\n\n\ndata/processed/\nCleaned and derived data: stations, grid cells, network features, clusters, model results and priority sites\n\n\nsite/\nSource of this website (Quarto)\n\n\nreports/\nThe submission report, the full report and the slides (PDF and Word)\n\n\ndocs/\nThe rendered website\n\n\n\nRaw downloads (data/raw/) and the full trip file are not stored in the repository; notebook 01 collects them again.",
+    "text": "All code, notebooks and processed data are in the public repository emmanuelsampson-prog/indego-siting.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nSix notebooks, run in order, with their outputs\n\n\ndashboard/\nThe Panel dashboard (app.py) and the data it reads\n\n\ndata/processed/\nCleaned and derived data: stations, grid cells, network features, clusters, model results and priority sites\n\n\nsite/\nSource of this website (Quarto)\n\n\ndocs/\nThe rendered website\n\n\n\nRaw downloads (data/raw/) and the full trip file are not stored in the repository; notebook 01 collects them again.",
     "crumbs": [
       "Code, reports and references"
     ]
@@ -203,9 +203,9 @@
   {
     "objectID": "resources.html#repository",
     "href": "resources.html#repository",
-    "title": "Code, reports and references",
+    "title": "Code and references",
     "section": "",
-    "text": "All code, notebooks, processed data and documents are in the public repository emmanuelsampson-prog/indego-siting.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nSix notebooks, run in order, with their outputs\n\n\ndashboard/\nThe Panel dashboard (app.py) and the data it reads\n\n\ndata/processed/\nCleaned and derived data: stations, grid cells, network features, clusters, model results and priority sites\n\n\nsite/\nSource of this website (Quarto)\n\n\nreports/\nThe submission report, the full report and the slides (PDF and Word)\n\n\ndocs/\nThe rendered website\n\n\n\nRaw downloads (data/raw/) and the full trip file are not stored in the repository; notebook 01 collects them again.",
+    "text": "All code, notebooks and processed data are in the public repository emmanuelsampson-prog/indego-siting.\n\n\n\n\n\n\n\nFolder\nContents\n\n\n\n\nnotebooks/\nSix notebooks, run in order, with their outputs\n\n\ndashboard/\nThe Panel dashboard (app.py) and the data it reads\n\n\ndata/processed/\nCleaned and derived data: stations, grid cells, network features, clusters, model results and priority sites\n\n\nsite/\nSource of this website (Quarto)\n\n\ndocs/\nThe rendered website\n\n\n\nRaw downloads (data/raw/) and the full trip file are not stored in the repository; notebook 01 collects them again.",
     "crumbs": [
       "Code, reports and references"
     ]
@@ -213,7 +213,7 @@
   {
     "objectID": "resources.html#notebooks",
     "href": "resources.html#notebooks",
-    "title": "Code, reports and references",
+    "title": "Code and references",
     "section": "Notebooks",
     "text": "Notebooks\n\n\n\nNotebook\nWhat it does\n\n\n\n\n01_data_collection.ipynb\nScrapes Indego’s data pages for the quarterly trip files; reads the GBFS feed, the Census (via Census Reporter), SEPTA ridership and City bike lanes through their APIs; downloads the OpenStreetMap bike network\n\n\n02_cleaning_eda.ipynb\nCleans 2.89 million trips and builds station metrics, usage profiles and exploratory figures\n\n\n03_network_features.ipynb\nBuilds the 400 m grid and measures network distance, 800 m walk reach, transit boardings and centrality with OSMnx\n\n\n04_clustering.ipynb\nGroups stations into usage types with k-means\n\n\n05_ridership_model.ipynb\nRandom forest with spatial cross-validation, the test on 2026 stations, and the priority sites\n\n\n06_visualizations.ipynb\nInteractive Folium maps and linked Altair charts for this site\n\n\n\nTo run the dashboard locally: panel serve dashboard/app.py --show.",
     "crumbs": [
@@ -221,19 +221,9 @@
     ]
   },
   {
-    "objectID": "resources.html#reports-and-slides",
-    "href": "resources.html#reports-and-slides",
-    "title": "Code, reports and references",
-    "section": "Reports and slides",
-    "text": "Reports and slides\n\nSubmission report (PDF)\nFull report (PDF)\nPresentation slides (PDF)",
-    "crumbs": [
-      "Code, reports and references"
-    ]
-  },
-  {
     "objectID": "resources.html#data-sources",
     "href": "resources.html#data-sources",
-    "title": "Code, reports and references",
+    "title": "Code and references",
     "section": "Data sources",
     "text": "Data sources\n\nIndego. Trip data and station table. https://www.rideindego.com/about/data/; GBFS feed, https://gbfs.bcycle.com/bcycle_indego/gbfs.json\nSEPTA. Ridership statistics (bus and trolley stops, Regional Rail, Market-Frankford and Broad Street Lines). OpenDataPhilly. https://opendataphilly.org/datasets/septa-ridership-statistics\nCity of Philadelphia Streets Department. Bike Network. OpenDataPhilly. https://opendataphilly.org/datasets/bike-network\nU.S. Census Bureau. American Community Survey 2024 5-year estimates, via Census Reporter (https://censusreporter.org), and 2024 TIGER/Line cartographic boundaries.\nOpenStreetMap contributors. Street and bike network (ODbL), via the Overpass API. https://www.openstreetmap.org/copyright\nAzavea and OpenDataPhilly. Philadelphia neighbourhoods. https://github.com/opendataphilly/open-geo-data",
     "crumbs": [
@@ -243,7 +233,7 @@
   {
     "objectID": "resources.html#software",
     "href": "resources.html#software",
-    "title": "Code, reports and references",
+    "title": "Code and references",
     "section": "Software",
     "text": "Software\nPython with pandas, GeoPandas, OSMnx, NetworkX, scikit-learn, Folium, Altair and Panel; the website is built with Quarto.",
     "crumbs": [

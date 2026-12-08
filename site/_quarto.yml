@@ -4,7 +4,6 @@ project:
   resources:
     - figures/
     - dashboard-app/
-    - reports/
 
 execute:
   echo: true
@@ -55,7 +54,7 @@ website:
       - href: conclusion.qmd
         text: Conclusions and recommendations
       - href: resources.qmd
-        text: Code, reports and references
+        text: Code and references
   page-footer:
     left: "© 2026 Emmanuel Amissah Sampson · MUSA 5500 Geospatial Data Science in Python · Stuart Weitzman School of Design, University of Pennsylvania"
     right: "Built with [Quarto](https://quarto.org/)"

@@ -1,11 +1,11 @@
 ---
-title: "Code, reports and references"
+title: "Code and references"
 subtitle: "Everything needed to check or rerun the work"
 ---
 
 ## Repository
 
-All code, notebooks, processed data and documents are in the public repository [emmanuelsampson-prog/indego-siting](https://github.com/emmanuelsampson-prog/indego-siting).
+All code, notebooks and processed data are in the public repository [emmanuelsampson-prog/indego-siting](https://github.com/emmanuelsampson-prog/indego-siting).
 
 | Folder | Contents |
 |---|---|
@@ -13,7 +13,6 @@ All code, notebooks, processed data and documents are in the public repository [
 | `dashboard/` | The Panel dashboard (`app.py`) and the data it reads |
 | `data/processed/` | Cleaned and derived data: stations, grid cells, network features, clusters, model results and priority sites |
 | `site/` | Source of this website (Quarto) |
-| `reports/` | The submission report, the full report and the slides (PDF and Word) |
 | `docs/` | The rendered website |
 
 Raw downloads (`data/raw/`) and the full trip file are not stored in the repository; notebook 01 collects them again.
@@ -30,12 +29,6 @@ Raw downloads (`data/raw/`) and the full trip file are not stored in the reposit
 | [`06_visualizations.ipynb`](https://github.com/emmanuelsampson-prog/indego-siting/blob/main/notebooks/06_visualizations.ipynb) | Interactive Folium maps and linked Altair charts for this site |
 
 To run the dashboard locally: `panel serve dashboard/app.py --show`.
-
-## Reports and slides
-
-- [Submission report (PDF)](reports/Indego_Submission_Report.pdf)
-- [Full report (PDF)](reports/Indego_Full_Report.pdf)
-- [Presentation slides (PDF)](reports/Indego_Slides_16.pdf)
 
 ## Data sources
 

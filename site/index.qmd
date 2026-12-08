@@ -2,7 +2,8 @@
 title: "Where Should Indego Grow?"
 subtitle: "An equity-aware siting analysis for Philadelphia's bike-share system"
 author: "Emmanuel Amissah Sampson"
-date: "4 December 2026"
+date: "8 December 2026"
+date-format: "D MMMM YYYY"
 toc: false
 ---
 
@@ -106,4 +107,4 @@ station_map()
 | [Maps and priority sites](results.qmd) | Interactive maps of stations and of where to grow, and the equity trade-off |
 | [Dashboard](dashboard.qmd) | A Panel dashboard for setting the equity weight and spacing yourself |
 | [Conclusions and recommendations](conclusion.qmd) | Conclusions, limitations and recommendations |
-| [Code, reports and references](resources.qmd) | Notebooks, data, the written reports and the slides |
+| [Code and references](resources.qmd) | Notebooks, data, software and sources |
