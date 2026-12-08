@@ -18,7 +18,7 @@ notebooks/
   06_visualizations.ipynb     interactive maps and linked charts for the website
 dashboard/app.py              Panel dashboard (reads dashboard/data/, written by notebook 05)
 site/                         Quarto website source (renders to docs/)
-reports/                      submission report, full report and slides
+reports/                      final presentation slides (PDF)
 docs/                         rendered website (served by GitHub Pages)
 data/                         created by the notebooks (raw/ and the trips file are git-ignored)
 ```
@@ -34,7 +34,7 @@ data/                         created by the notebooks (raw/ and the trips file 
 2. Start JupyterLab from the repository folder (`jupyter lab`) and run the notebooks **in order, 01 to 06** (Kernel > Restart Kernel and Run All Cells). Notebook 01 takes 10 to 20 minutes on the first run; notebook 03 about 5 to 10 minutes on the full city network.
 3. Look for the settings cell at the top of each notebook if you want to change parameters (number of quarters, grid size, number of clusters, equity weight, and so on).
 
-## Map images for the report and slides
+## Map images for the slides
 
 Notebook 06 saves the interactive Folium maps as HTML and also photographs simplified versions of them as PNG files (`site/figures/folium_*.png`) with `scripts/export_map_images.py`, which needs Playwright (`pip install playwright` and `python -m playwright install chromium`). The basemap is Esri's World Light Gray Canvas (CARTO's basemaps now require an API key).
 
